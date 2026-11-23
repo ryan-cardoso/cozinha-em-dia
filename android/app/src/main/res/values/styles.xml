@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cozinha em Dia</string>
+    <style name="CedTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">#f7f8f3</item>
+        <item name="android:statusBarColor">#f7f8f3</item>
+        <item name="android:navigationBarColor">#f7f8f3</item>
+        <item name="android:colorAccent">#246c54</item>
+    </style>
+</resources>

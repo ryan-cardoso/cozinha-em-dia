@@ -2,6 +2,8 @@ name: Compilar Android de teste
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -30,6 +32,11 @@ jobs:
         run: |
           set -euo pipefail
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify android/app/build/outputs/apk/debug/app-debug.apk
+          unzip -tq android/app/build/outputs/apk/debug/app-debug.apk
+          unzip -Z1 android/app/build/outputs/apk/debug/app-debug.apk > "$RUNNER_TEMP/cozinha-assets.txt"
+          for asset in index.html app.js ocr/por.traineddata ocr/worker.min.js ocr/tesseract-core-lstm.wasm.js ocr/tesseract-core-simd-lstm.wasm.js ocr/tesseract-core-relaxedsimd-lstm.wasm.js; do
+            grep -Fxq "assets/web/$asset" "$RUNNER_TEMP/cozinha-assets.txt"
+          done
           mkdir -p out
           cp android/app/build/outputs/apk/debug/app-debug.apk out/cozinha-em-dia-android-teste.apk
           cd out

@@ -1,0 +1,10 @@
+{
+  "name":"cozinha-em-dia",
+  "private":true,
+  "type":"module",
+  "scripts":{
+    "dev":"node scripts/preview.mjs",
+    "build":"node scripts/build-hosted.mjs",
+    "test":"node --test tests/*.test.mjs"
+  }
+}

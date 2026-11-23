@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {suggestIngredient,learnReceiptMappings,normalizeReceiptName} from '../dist/receipt-matching.mjs';
+const ingredients=[{id:'t',name:'Tomate'},{id:'b',name:'Pão francês'}];
+test('nome equivalente é sugerido, mas seleção explicitamente vazia é respeitada',()=>{assert.equal(suggestIngredient({name:'PÃO FRANCES'},ingredients,[]),'b');assert.equal(suggestIngredient({name:'PÃO FRANCES',ingredientId:null},ingredients,[]),'');});
+test('aprende vínculo salvo e reutiliza em outra nota',()=>{const aliases=learnReceiptMappings([],[{name:'TOMATE LONGA VIDA',ingredientId:'t'}]);assert.equal(suggestIngredient({name:'Tomate longa vida'},ingredients,aliases),'t');assert.equal(suggestIngredient({name:'Tomate longa vida'},[],aliases),'');});
+test('dois vínculos diferentes para a mesma descrição não são aprendidos',()=>{const aliases=learnReceiptMappings([],[{name:'ITEM',ingredientId:'t'},{name:'ITEM',ingredientId:'b'}]);assert.deepEqual(aliases,[]);});
