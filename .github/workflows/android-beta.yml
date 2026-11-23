@@ -11,7 +11,7 @@ permissions:
 jobs:
   android:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -41,6 +41,28 @@ jobs:
           cp android/app/build/outputs/apk/debug/app-debug.apk out/cozinha-em-dia-android-teste.apk
           cd out
           sha256sum cozinha-em-dia-android-teste.apk > SHA256SUMS.txt
+      - name: Habilitar aceleração do emulador Android
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Liberar disco no executor descartável
+        run: |
+          # O emulador reserva pelo menos 7,2 GiB em disco para a imagem de dados.
+          sudo rm -rf /usr/share/dotnet
+          df -h "$RUNNER_TEMP"
+      - name: Testar o APK offline no Android
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disk-size: 2048M
+          emulator-boot-timeout: 240
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: node scripts/test-android-offline.mjs out/cozinha-em-dia-android-teste.apk
       - uses: actions/upload-artifact@v4
         with:
           name: cozinha-em-dia-android-teste
