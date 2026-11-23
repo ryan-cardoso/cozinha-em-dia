@@ -46,6 +46,11 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+      - name: Liberar disco no executor descartável
+        run: |
+          # O emulador reserva pelo menos 7,2 GiB em disco para a imagem de dados.
+          sudo rm -rf /usr/share/dotnet
+          df -h "$RUNNER_TEMP"
       - name: Testar o APK offline no Android
         uses: reactivecircus/android-emulator-runner@v2
         with:
