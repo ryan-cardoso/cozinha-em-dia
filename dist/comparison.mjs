@@ -13,6 +13,19 @@ function plusDays(iso, days) {
   return todayISO(date);
 }
 
+// Zero em vários dias só é conhecido se cada dia do recorte foi conferido.
+// Verifique primeiro se todos têm conferência para evitar reler os lançamentos
+// quando ainda existe qualquer dia pendente.
+function allDaysConfirmedWithoutSales(reviews,entries,start,end){
+  const dates=[];
+  for(let index=0,days=length(start,end);index<days;index++){
+    const date=index===0?start:plusDays(start,index);
+    if(reviews?.[date]?.status!=='noSales')return false;
+    dates.push(date);
+  }
+  return dates.length>0&&dates.every(date=>dayReviewStatus(reviews,entries,date)==='noSales');
+}
+
 /** Compara apenas dias já passados, igualando a duração dos dois períodos. */
 export function compareSales(entries, kind, anchor, reference = todayISO(), reviews = {}) {
   const current = periodBounds(kind, anchor);
@@ -24,7 +37,7 @@ export function compareSales(entries, kind, anchor, reference = todayISO(), revi
   const previousEnd = plusDays(previous.start, days - 1);
   const sum = (start, end) => {
     const sales = entries.filter(e => e.type === 'sale' && e.date >= start && e.date <= end);
-    const observed=sales.length>0||(start===end&&dayReviewStatus(reviews,entries,start)==='noSales');
+    const observed=sales.length>0||allDaysConfirmedWithoutSales(reviews,entries,start,end);
     return {start, end, count: sales.length, observed, total: sales.reduce((amount, e) => amount + saleRevenue(e), 0)};
   };
   const now = sum(current.start, currentEnd), before = sum(previous.start, previousEnd);

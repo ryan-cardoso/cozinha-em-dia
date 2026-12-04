@@ -22,4 +22,10 @@ export function orderSale(order,details,{products=[],ingredients=[],entries=[],a
  }
  return deposit?applyPayments(sale,[{id:paymentId,date:depositDate,amount:deposit,fee:null}]):sale;
 }
-export function ordersOnDate(orders,date){return (orders||[]).filter(o=>o.deliveryDate===date&&o.status!=='cancelled').sort((a,b)=>(a.time||'').localeCompare(b.time||'')||a.description.localeCompare(b.description,'pt-BR'));}
+export function ordersOnDate(orders,date){
+ return (orders||[]).filter(o=>o.deliveryDate===date&&o.status!=='cancelled').sort((a,b)=>{
+  // Hora em branco é uma entrega a combinar, não um horário anterior a 00:00.
+  if(Boolean(a.time)!==Boolean(b.time))return a.time?-1:1;
+  return (a.time||'').localeCompare(b.time||'')||a.description.localeCompare(b.description,'pt-BR');
+ });
+}
