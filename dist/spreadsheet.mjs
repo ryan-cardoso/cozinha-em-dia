@@ -5,7 +5,7 @@ const packaging='http://schemas.openxmlformats.org/package/2006';
 const spreadsheet='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
 const xmlDeclaration='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
 const entities={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'};
-const xml=text=>String(text).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,'').replace(/[&<>"']/g,c=>entities[c]);
+const xml=text=>String(text).replace(/_x([0-9a-f]{4})_/gi,"_x005F_x$1_").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,'').replace(/[&<>"']/g,c=>entities[c]);
 
 function worksheet({headers,rows}) {
   const lines=[headers,...rows].map((row,i)=>{

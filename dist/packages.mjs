@@ -15,3 +15,14 @@ export function validPackageInfo(info,quantityBase,expectedKind=null){
  const result=packageQuantity(info.count,info.size,info.unit,expectedKind);
  return !!result&&Number.isFinite(quantityBase)&&Math.abs(result.quantityBase-quantityBase)<1e-6;
 }
+
+
+/** Encontra medida editável sem perder a precisão salva, inclusive em volumes grandes. */
+export function editableQuantity(base,kind){
+ const small=kind==='weight'?'g':kind==='volume'?'ml':'un';
+ const large=kind==='weight'?'kg':kind==='volume'?'l':'un';
+ if(base==null)return {unit:large,value:''};
+ const unit=base>=1000&&Number.isInteger(base)?large:small;
+ const quantity=base/unitInfo[unit].factor;
+ return {unit,value:String(quantity).replace('.',',')};
+}

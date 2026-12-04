@@ -89,8 +89,8 @@ export function detailedSalesRate(entries,ref=todayISO()){
 export function scheduledDaysInMonth(settings,ref=todayISO()){const days=settings.openWeekdays;if(!Array.isArray(days)||!days.length)return null;const b=periodBounds('month',ref),first=parseDate(b.start),last=parseDate(b.end),overrides=settings.workingOverrides||{};let count=0;for(let d=new Date(first);d<=last;d.setDate(d.getDate()+1)){const key=todayISO(d),open=Object.hasOwn(overrides,key)?overrides[key]:days.includes(d.getDay());if(open)count++;}return count;}
 export function goalFromEntries(settings,entries,ref=todayISO()){
  let estimate=purchaseEstimate(entries,ref);
- if(!estimate.salesCount||!estimate.purchaseCount){
-  for(let offset=1;offset<=3;offset++){const start=shiftPeriod('month',ref,-offset),bounds=periodBounds('month',start),prior=purchaseEstimate(entries,bounds.end);if(prior.salesCount&&prior.purchaseCount){estimate=prior;break;}}
+ if(!estimate.usable){
+  for(let offset=1;offset<=3;offset++){const start=shiftPeriod('month',ref,-offset),bounds=periodBounds('month',start),prior=purchaseEstimate(entries,bounds.end);if(prior.usable){estimate=prior;break;}}
  }
  const manual=settings.variableRate,detail=detailedSalesRate(entries,ref);
  const rate=manual!==null&&manual!==undefined?manual:(detail?.usable?detail.rate:estimate.usable?estimate.rate:null);
@@ -148,7 +148,7 @@ export function ingredientPriceTrends(entries,asOf=todayISO()){
  const trends=new Map();for(const [id,[latest,previous]] of histories)if(previous&&previous.perBase>0)trends.set(id,{latest,previous,percent:(latest.perBase-previous.perBase)*100/previous.perBase});
  return trends;
 }
-export function recipeCost(product,ingredients,entries,asOf=todayISO(),adjustments=[],costCache=null){
+export function recipeCost(product,ingredients,entries,asOf=todayISO(),adjustments=[],costCache=null,_useReference=false,precise=false){
  if(!product.recipe||!product.recipe.components?.length||!(product.recipe.yieldQty>0))return {amount:product.cost??null,source:product.cost==null?'missing':'manual',missing:[]};
  let total=0;const missing=[];let assumedLoss=false,usesLatest=false;
  for(const c of product.recipe.components){
@@ -166,7 +166,8 @@ export function recipeCost(product,ingredients,entries,asOf=todayISO(),adjustmen
   total+=(c.qtyBase/yieldRatio)*price.perBase;
  }
  if(missing.length)return {amount:null,source:'recipe',missing,assumedLoss};
- return {amount:Math.round(total/product.recipe.yieldQty),source:'recipe',missing,assumedLoss,usesLatest};
+ const perUnit=total/product.recipe.yieldQty;
+ return {amount:precise?perUnit:Math.round(perUnit),source:'recipe',missing,assumedLoss,usesLatest};
 }
 // Leia o token monetário inteiro antes de validar. Uma parte ilegível do total
 // não pode ser tratada como preço, nem substituída pelo preço unitário anterior.
