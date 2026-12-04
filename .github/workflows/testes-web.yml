@@ -1,0 +1,41 @@
+name: Testes do Cozinha em Dia (web)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "dist/**"
+      - "scripts/**"
+      - "tests/**"
+      - "package.json"
+      - ".github/workflows/testes-web.yml"
+  pull_request:
+    paths:
+      - "dist/**"
+      - "scripts/**"
+      - "tests/**"
+      - "package.json"
+      - ".github/workflows/testes-web.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: testes-web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Testar cálculos e fluxos da versão web
+        run: npm test
+      - name: Conferir se a versão web compila (sem publicar)
+        run: npm run build
