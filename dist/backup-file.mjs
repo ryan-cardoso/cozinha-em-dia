@@ -8,6 +8,12 @@ export const packedLimit = 192 * 1024 * 1024;
 const maxFile = packedLimit + 1024 * 1024;
 const collectionLimits = {entries:50000, products:10000, orders:50000, ingredients:10000, inventoryAdjustments:50000, ingredientAliases:10000};
 const invalid = () => new Error('O arquivo está incompleto ou tem um formato inválido.');
+function readJson(text) {
+  try {return JSON.parse(text);} catch (error) {if (error instanceof SyntaxError) throw invalid();throw error;}
+}
+function decodeUtf8(decoder, bytes, options) {
+  try {return decoder.decode(bytes, options);} catch (error) {if (error instanceof TypeError) throw invalid();throw error;}
+}
 const tooLarge = () => new Error('Esta cópia supera 192 MiB de dados. Os registros deste aparelho continuam disponíveis.');
 
 // Cada linha é um registro completo. Quebras de linha em descrições são escapadas pelo JSON.
@@ -100,7 +106,7 @@ async function unpack(compressed) {
   let payload = null, complete = false, partial = '', size = 0;
   const active = new Set();
   function take(line) {
-    const row = JSON.parse(line);
+    const row = readJson(line);
     if (!Array.isArray(row) || complete) throw invalid();
     const [name,value,scalar,collections] = row;
     if (!payload) {
@@ -121,15 +127,15 @@ async function unpack(compressed) {
   }
   try {
     while (true) {
-      const {done,value} = await stream.read();
+      const {done,value} = await stream.read().catch(()=>{throw invalid();});
       if (done) break;
       size += value.length;
       if (size > packedLimit) throw tooLarge();
-      const lines = (partial+decoder.decode(value,{stream:true})).split('\n');
+      const lines = (partial+decodeUtf8(decoder,value,{stream:true})).split('\n');
       partial = lines.pop();
       for (const line of lines) take(line);
     }
-    partial += decoder.decode();
+    partial += decodeUtf8(decoder);
     if (!complete || partial) throw invalid();
     return payload;
   } finally {
@@ -142,7 +148,7 @@ export async function openBackupFile(file,password=null) {
   const kind = await backupKind(file);
   if (kind==='json') {
     assertBackupSize(file.size);
-    const parsed = JSON.parse(await file.text());
+    const parsed = readJson(await file.text());
     if (parsed?.format==='cozinha-em-dia-backup-criptografado') {
       if (password===null) return {locked:true};
       return {payload:await decryptBackup(parsed,password)};

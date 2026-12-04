@@ -148,6 +148,12 @@ export function ingredientPriceTrends(entries,asOf=todayISO()){
  const trends=new Map();for(const [id,[latest,previous]] of histories)if(previous&&previous.perBase>0)trends.set(id,{latest,previous,percent:(latest.perBase-previous.perBase)*100/previous.perBase});
  return trends;
 }
+// Custos de receita podem vir de razões fracionárias. Trate a vizinhança
+// imediata de meio centavo como o próprio empate, não como um centavo a menos.
+export function roundRecipeCents(value){
+ const half=Math.floor(value)+0.5;
+ return value<half&&half-value<=Number.EPSILON*Math.max(1,value)?Math.ceil(half):Math.round(value);
+}
 export function recipeCost(product,ingredients,entries,asOf=todayISO(),adjustments=[],costCache=null,_useReference=false,precise=false){
  if(!product.recipe||!product.recipe.components?.length||!(product.recipe.yieldQty>0))return {amount:product.cost??null,source:product.cost==null?'missing':'manual',missing:[]};
  let total=0;const missing=[];let assumedLoss=false,usesLatest=false;
@@ -167,7 +173,7 @@ export function recipeCost(product,ingredients,entries,asOf=todayISO(),adjustmen
  }
  if(missing.length)return {amount:null,source:'recipe',missing,assumedLoss};
  const perUnit=total/product.recipe.yieldQty;
- return {amount:precise?perUnit:Math.round(perUnit),source:'recipe',missing,assumedLoss,usesLatest};
+ return {amount:precise?perUnit:roundRecipeCents(perUnit),source:'recipe',missing,assumedLoss,usesLatest};
 }
 // Leia o token monetário inteiro antes de validar. Uma parte ilegível do total
 // não pode ser tratada como preço, nem substituída pelo preço unitário anterior.

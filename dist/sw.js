@@ -3,11 +3,21 @@ const ASSETS = ['./', './index.html', './style.css?v=20261123f', './app.js?v=202
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('cozinha-em-dia-v') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', event => {
-  if (new URL(event.request.url).pathname.startsWith('/api/')) return;
-  if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
+  const url = new URL(event.request.url);
+  const app = new URL(self.registration.scope);
+  const apiPath = new URL('./api/', app).pathname;
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith(apiPath)) return;
+  if (event.request.method !== 'GET' || url.origin !== app.origin) return;
+  const match = request => caches.match(request, {cacheName:CACHE});
   if (event.request.mode === 'navigate') {
-    event.respondWith(fetch(event.request).then(response => response.ok ? response : caches.match('./index.html')).catch(() => caches.match('./index.html')));
+    const page = new URL('./index.html', app);
+    if (url.pathname !== app.pathname && url.pathname !== page.pathname) return;
+    const cachedPage = () => match(page.href);
+    event.respondWith(fetch(event.request).then(
+      response => response.status >= 500 ? cachedPage().then(cached => cached || response) : response,
+      () => cachedPage().then(response => response || Response.error())
+    ));
   } else {
-    event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request)));
+    event.respondWith(match(event.request).then(cached => cached || fetch(event.request)));
   }
 });
