@@ -4,7 +4,7 @@ export function todayISO(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
 }
 export function parseDate(value) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return null;
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
   const [y,m,d] = value.split('-').map(Number); const result = new Date(y,m-1,d,12);
   if (result.getFullYear() !== y || result.getMonth() !== m-1 || result.getDate() !== d) return null;
   return result;
