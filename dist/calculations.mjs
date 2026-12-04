@@ -168,11 +168,24 @@ export function recipeCost(product,ingredients,entries,asOf=todayISO(),adjustmen
  if(missing.length)return {amount:null,source:'recipe',missing,assumedLoss};
  return {amount:Math.round(total/product.recipe.yieldQty),source:'recipe',missing,assumedLoss,usesLatest};
 }
+// Leia o token monetário inteiro antes de validar. Uma parte ilegível do total
+// não pode ser tratada como preço, nem substituída pelo preço unitário anterior.
+function lastReceiptAmount(text){
+ const tokens=[...text.matchAll(/(?<![\p{L}\p{N}.,+−-])(?:R\$\s*)?([+−-]?\s*\d[\d.,]*[.,]\d+)(?![\p{L}\p{N}]|[.,]\d)/giu)];
+ const last=tokens.at(-1);
+ if(!last||!/[.,]\d{2}$/.test(last[1]))return null;
+ const before=text.slice(0,last.index),after=text.slice(last.index+last[0].length);
+ if(/\(\s*(?:R\$\s*)?$/i.test(before)&&/^\s*\)/.test(after))return null;
+ if(/^\s*[+−-](?:\s|$)/.test(after))return null;
+ const amount=parseDecimal(last[1]);
+ return amount>0?amount:null;
+}
 export function receiptHints(text){
  const lines=String(text||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
  const candidates=[];
- for(const line of lines){if(/\b(?:sub[ -]?total|troco|desconto|tribut|impost|pago|pagamento|dinheiro|cr[eé]dito|d[eé]bito)\b/i.test(line))continue;
-  if(/\btotal\b/i.test(line)){const found=[...line.matchAll(/(?:R\$\s*)?(\d{1,3}(?:\.\d{3})*,\d{2}|\d+,\d{2}|\d+\.\d{2})\b/g)];if(found.length){const parsed=parseDecimal(found.at(-1)[1]);if(parsed>0)candidates.push(parsed);}}
+ for(const line of lines){
+  if(/\b(?:sub[ -]?total|troco|descontos?|tribut(?:os?)?|impost(?:os?)?|pago|pagamentos?|dinheiro|cr[eé]dito|d[eé]bito)\b/i.test(line))continue;
+  if(/\btotal\b/i.test(line)){const parsed=lastReceiptAmount(line);if(parsed!==null)candidates.push(parsed);}
  }
  const dates=[...String(text||'').matchAll(/\b(\d{2})[\/.-](\d{2})[\/.-](\d{4})\b/g)].map(m=>`${m[3]}-${m[2]}-${m[1]}`).filter(x=>parseDate(x));
  const amounts=[...new Set(candidates)],uniqueDates=[...new Set(dates)];
@@ -186,11 +199,11 @@ export function productSalesSummary(entries,start,end){
 export function receiptItems(text){
  const lines=String(text||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),out=[];
  for(const line of lines){
-  if(/\b(?:total|subtotal|sub-total|desconto|troco|tribut|impost|data|c[nm]pj|cpf|pagamento|dinheiro|cr[eé]dito|d[eé]bito)\b/i.test(line))continue;
+  if(/\b(?:total|subtotal|sub-total|descontos?|troco|tribut(?:os?)?|impost(?:os?)?|data|c[nm]pj|cpf|pagamentos?|dinheiro|cr[eé]dito|d[eé]bito)\b/i.test(line))continue;
   const match=line.match(/^(.+?)\s+(\d+(?:[.,]\d{1,3})?)\s*(KG|G|ML|L|UN(?:ID(?:ADE)?)?\.?)(?:\s|$)(.*)$/i);if(!match)continue;
   const name=match[1].trim().replace(/^\d+\s+/,'');const quantity=parseQuantity(match[2]);const unit=match[3].toLowerCase().startsWith('un')?'un':match[3].toLowerCase();
-  const prices=[...match[4].matchAll(/(?:R\$\s*)?(\d{1,3}(?:\.\d{3})*,\d{2}|\d+,\d{2}|\d+\.\d{2})\b/g)];if(!name||!quantity||Number.isNaN(quantity)||!prices.length||!unitInfo[unit])continue;
-  const amount=parseDecimal(prices.at(-1)[1]);if(!amount||Number.isNaN(amount))continue;
+  if(!name||!quantity||Number.isNaN(quantity)||!unitInfo[unit])continue;
+  const amount=lastReceiptAmount(match[4]);if(amount===null)continue;
   out.push({name:name.slice(0,100),quantity,unit,amount});if(out.length>=50)break;
  }
  return out;
