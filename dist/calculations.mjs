@@ -1,5 +1,5 @@
 import {weightedIngredientPrice} from './costing.mjs?v=20261123f';
-import {financialPeriod,paymentsOf,remaining,saleRevenue,effectiveSaleCost,isCancelled} from './finance.mjs?v=20261123f';
+import {financialPeriod,paymentsOf,remaining,saleRevenue,effectiveSaleCost} from './finance.mjs?v=20261123f';
 export function todayISO(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
 }
@@ -14,11 +14,17 @@ export function money(cents) {
   return new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(cents / 100);
 }
 export function parseDecimal(input) {
-  let s = String(input ?? '').trim().replace(/\s/g,'').replace(/^R\$/i,'');
-  if (!s) return null;
-  if (s.includes(',')) s = s.replace(/\./g,'').replace(',','.');
-  if (!/^\d+(?:\.\d{1,2})?$/.test(s)) return NaN;
-  const n=Number(s); return Number.isFinite(n) && n <= 1000000000 ? Math.round(n * 100) : NaN;
+  let s=String(input ?? '').trim().replace(/^R\$\s*/i,'');
+  if(!s)return null;
+  if(s.includes(',')){
+   // Só retire pontos de um agrupamento de milhares completo.
+   if(!/^(?:\d+|\d{1,3}(?:\.\d{3})+),\d{1,2}$/.test(s))return NaN;
+   s=s.replace(/\./g,'').replace(',','.');
+  }
+  if(!/^\d+(?:\.\d{1,2})?$/.test(s))return NaN;
+  const [whole,fraction='']=s.split('.');
+  const cents=Number(whole)*100+Number((fraction+'00').slice(0,2));
+  return Number.isSafeInteger(cents)&&cents<=100000000000?cents:NaN;
 }
 export function dateText(iso, opts={day:'2-digit',month:'short',year:'numeric'}) {
   const d=parseDate(iso); return d ? new Intl.DateTimeFormat('pt-BR',opts).format(d).replace(/\.$/,'') : '';
@@ -67,7 +73,19 @@ export function purchaseEstimate(entries, referenceDate=todayISO()){
  const rate=sales>0&&purchaseCount?Math.round(purchases*10000/sales):null;
  return {start,end:until,sales,purchases,salesCount,purchaseCount,rate,usable:Number.isSafeInteger(rate)&&rate>=0&&rate<10000};
 }
-export function detailedSalesRate(entries,ref=todayISO()){const {start,end}=periodBounds('month',ref),until=ref<end?ref:end,sales=entries.filter(x=>x.type==='sale'&&!isCancelled(x)&&inRange(x.date,start,until));if(!sales.length||sales.some(x=>!Number.isSafeInteger(x.costSnapshot)))return null;const revenue=sales.reduce((n,x)=>n+saleRevenue(x),0),costs=sales.reduce((n,x)=>n+x.costSnapshot,0),payments=sales.flatMap(paymentsOf),fees=payments.reduce((n,p)=>n+(p.fee??0),0),unknownFees=payments.some(p=>p.fee==null)||sales.some(x=>remaining(x)>0),rate=revenue>0?Math.round((costs+fees)*10000/revenue):null;return {start,end:until,revenue,costs,fees,rate,unknownFees,usable:Number.isSafeInteger(rate)&&rate>=0&&rate<10000};}
+export function detailedSalesRate(entries,ref=todayISO()){
+ const {start,end}=periodBounds('month',ref),until=ref<end?ref:end;
+ const sales=entries.filter(x=>x.type==='sale'&&inRange(x.date,start,until));
+ // Cancelar a receita não desfaz custo/recebimento já ocorrido. Uma encomenda
+ // cancelada sem produzir é tratada como custo zero, igual ao resultado detalhado.
+ const effectiveCosts=sales.map(effectiveSaleCost);
+ if(!sales.length||effectiveCosts.some(cost=>!Number.isSafeInteger(cost)||cost<0))return null;
+ const revenue=sales.reduce((n,x)=>n+saleRevenue(x),0),costs=effectiveCosts.reduce((n,cost)=>n+cost,0);
+ const payments=sales.flatMap(paymentsOf),fees=payments.reduce((n,p)=>n+(p.fee??0),0);
+ const unknownFees=payments.some(p=>p.fee==null)||sales.some(x=>remaining(x)>0);
+ const rate=revenue>0?Math.round((costs+fees)*10000/revenue):null;
+ return {start,end:until,revenue,costs,fees,rate,unknownFees,usable:Number.isSafeInteger(rate)&&rate>=0&&rate<10000};
+}
 export function scheduledDaysInMonth(settings,ref=todayISO()){const days=settings.openWeekdays;if(!Array.isArray(days)||!days.length)return null;const b=periodBounds('month',ref),first=parseDate(b.start),last=parseDate(b.end),overrides=settings.workingOverrides||{};let count=0;for(let d=new Date(first);d<=last;d.setDate(d.getDate()+1)){const key=todayISO(d),open=Object.hasOwn(overrides,key)?overrides[key]:days.includes(d.getDay());if(open)count++;}return count;}
 export function goalFromEntries(settings,entries,ref=todayISO()){
  let estimate=purchaseEstimate(entries,ref);
