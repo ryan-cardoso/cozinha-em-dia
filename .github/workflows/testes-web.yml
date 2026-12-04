@@ -36,6 +36,27 @@ jobs:
         with:
           node-version: "22"
       - name: Testar cálculos e fluxos da versão web
-        run: npm test
+        id: suite
+        shell: bash
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee "$RUNNER_TEMP/cozinha-ci.log"
       - name: Conferir se a versão web compila (sem publicar)
+        id: build
         run: npm run build
+      - name: Ler o resultado sem abrir o log completo
+        if: always()
+        env:
+          TESTES: ${{ steps.suite.outcome }}
+          BUILD_WEB: ${{ steps.build.outcome }}
+        run: |
+          {
+            echo '## Cozinha em Dia: verificação web'
+            echo '- Cálculos, validação de dados e outros fluxos cobertos pela suíte Node.js.'
+            echo '- Compilação web sem publicar o aplicativo.'
+            echo '- Não cobre dispositivos físicos, contas reais ou validação operacional.'
+            printf '\nTestes: **%s** · Compilação: **%s**\n' "$TESTES" "$BUILD_WEB"
+            if test -f "$RUNNER_TEMP/cozinha-ci.log"; then
+              grep -E '^(#|ℹ) (tests|pass|fail|skipped) ' "$RUNNER_TEMP/cozinha-ci.log" || true
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
