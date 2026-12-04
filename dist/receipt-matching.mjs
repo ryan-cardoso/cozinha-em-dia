@@ -3,10 +3,16 @@ export function normalizeReceiptName(value){return String(value||'').normalize('
 export function suggestIngredient(item,ingredients,aliases=[]){
  if(Object.hasOwn(item,'ingredientId'))return item.ingredientId||'';
  const normalized=normalizeReceiptName(item.name);if(!normalized)return '';
- const alias=aliases.find(a=>a.name===normalized),existing=alias&&ingredients.find(i=>i.id===alias.ingredientId);
- if(existing)return existing.id;
+ const units={kg:'weight',g:'weight',l:'volume',ml:'volume',un:'unit'};
+ const unitKind=item.unitKind||units[item.unit]||null;
+ const compatible=i=>!unitKind||i.kind===unitKind;
  const exact=ingredients.filter(i=>normalizeReceiptName(i.name)===normalized);
- return exact.length===1?exact[0].id:'';
+ if(exact.length){
+  const candidates=exact.filter(compatible);
+  return candidates.length===1?candidates[0].id:'';
+ }
+ const alias=aliases.find(a=>a.name===normalized),existing=alias&&ingredients.find(i=>i.id===alias.ingredientId);
+ return existing&&compatible(existing)?existing.id:'';
 }
 export function learnReceiptMappings(aliases,lines){
  const groups=new Map();for(const line of lines||[]){const name=normalizeReceiptName(line.name);if(!name||!line.ingredientId)continue;if(!groups.has(name))groups.set(name,new Set());groups.get(name).add(line.ingredientId);}
