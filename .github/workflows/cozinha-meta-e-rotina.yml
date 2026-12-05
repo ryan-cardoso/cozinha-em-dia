@@ -1,0 +1,28 @@
+name: Metas e rotina do Cozinha em Dia
+on:
+  push:
+    branches: [qa/cozinha-meta-e-rotina]
+permissions:
+  contents: read
+jobs:
+  rotina:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: hosted-v31
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Conferir os arquivos que foram preparados para publicação
+        run: sha256sum -c SHA256SUMS
+      - name: Verificar sintaxe da interface e cache
+        run: |
+          node --check dist/app.js
+          node --check dist/sw.js
+      - name: Testar metas, contas recorrentes, fechamento e custo por porção
+        run: node --test tests/*.test.mjs
