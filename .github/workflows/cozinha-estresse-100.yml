@@ -1,0 +1,31 @@
+name: Cem baterias de estresse do Cozinha
+on:
+  push:
+    branches: [qa/cozinha-estresse-100]
+permissions:
+  contents: read
+jobs:
+  estresse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        timezone: [America/Bahia, UTC]
+    env:
+      TZ: ${{ matrix.timezone }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rodar e mostrar a lista das 100 baterias
+        working-directory: hosted-v31
+        run: node tests/100-baterias.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-tests-${{ strategy.job-index }}
+          path: hosted-v31/tests/resultado.json
