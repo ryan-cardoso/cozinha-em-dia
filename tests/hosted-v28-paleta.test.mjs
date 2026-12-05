@@ -7,20 +7,20 @@ import assert from 'node:assert/strict';
 const get=file=>readFileSync(new URL('../hosted-v28/'+file,import.meta.url),'utf8');
 const app=get('app.js'),css=get('style.css'),html=get('index.html'),worker=get('sw.js');
 const originals={
- 'app.js':'da438235f72fd242e5326dfed7f5e68f5f5684dba097393d2fcbf9cb2a438278',
+ 'app.js':'1fd71634c7f6c3dcbf6145e55d519f9438f802abd032e64b41ef49ef150421c6',
  'style.css':'a51883b2c32f4995d34373559a6033372b21f923dd868e28241cf8694dd62515',
- 'index.html':'0cb0ca7a2cb5521a0c57dfc13a7c74d6a15140350dd12e9ef5e74ce278e63c2c',
- 'sw.js':'5fc55cbcbfb8a36437633129a73814f31b3f593455c29924a1cc7ed90a24f7b1'
+ 'index.html':'afdda4e74492921eaaded5a898a5cd81e6301439a0fa4ef73cedd9798d7b6ce6',
+ 'sw.js':'ce00ca07ca03e048dd305993111602555da8852c11f5bb1b80c6e25c4ef32512'
 };
 test('os quatro bytes de entrada conferem com a compilação da versão hospedada',()=>{
  for(const [name,hash] of Object.entries(originals))assert.equal(createHash('sha256').update(get(name)).digest('hex'),hash,name);
 });
 test('HTML publicado e cache offline concordam no JS/CSS da paleta',()=>{
  for(const item of ['app.js','style.css']) {
-  const key='./'+item+'?v=20261205-musgo';
+  const key='./'+item+'?v=20261205-musgo-padrao';
   assert.ok(html.includes(key));assert.ok(worker.includes(key));
  }
- assert.match(worker,/cozinha-em-dia-v21-20261205-musgo/);
+ assert.match(worker,/cozinha-em-dia-v21-20261205-musgo-padrao/);
 });
 const prefs=()=>app.slice(app.indexOf('const displayPrefKey'),app.indexOf('function notify('));
 function scenario({pre=null,selected='musgo',throws=false}={}) {
@@ -31,10 +31,11 @@ function scenario({pre=null,selected='musgo',throws=false}={}) {
  });
  return {...ctx,changes};
 }
-test('a paleta original é preservada para primeiro acesso, preferências antigas e valor desconhecido',()=>{
- assert.equal(scenario().prefs.palette,'original');
- assert.equal(scenario({pre:{contrast:true,reportFormat:'table'}}).prefs.palette,'original');
- assert.equal(scenario({pre:{palette:'fantasia'}}).prefs.palette,'original');
+test('musgo é o padrão e preserva a escolha explícita do original',()=>{
+ assert.equal(scenario().prefs.palette,'musgo');
+ assert.equal(scenario({pre:{contrast:true,reportFormat:'table'}}).prefs.palette,'musgo');
+ assert.equal(scenario({pre:{palette:'fantasia'}}).prefs.palette,'musgo');
+ assert.equal(scenario({pre:{palette:'original'}}).prefs.palette,'original');
 });
 test('musgo persiste sem modificar contraste ou formato anterior',()=>{
  const s=scenario({pre:{palette:'musgo',contrast:true,reportFormat:'table'}});
