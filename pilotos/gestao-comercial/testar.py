@@ -1,6 +1,5 @@
 """Test saved formulas through LibreOffice Calc. Tests never edit the source workbook."""
 import os
-import shutil
 import subprocess
 import tempfile
 import unittest
@@ -8,7 +7,7 @@ from pathlib import Path
 from datetime import datetime
 from openpyxl import load_workbook
 
-SRC = Path(os.environ.get("ELOVINZE_XLSX", Path(__file__).with_name("Gestao_Comercial_base.xlsx")))
+SRC = Path(os.environ.get("ELOVINZE_XLSX", Path(__file__).with_name("Gestao_Comercial_Demonstracao.xlsx")))
 
 class TestPlanilha(unittest.TestCase):
     def check(self, patches, expected, scan=False):

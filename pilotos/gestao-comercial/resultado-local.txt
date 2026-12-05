@@ -1,0 +1,14 @@
+test_base (testar.TestPlanilha.test_base) ... ok
+test_cancelar_sem_apagar_pagamento (testar.TestPlanilha.test_cancelar_sem_apagar_pagamento) ... ok
+test_corte_janeiro (testar.TestPlanilha.test_corte_janeiro) ... ok
+test_custo_historico (testar.TestPlanilha.test_custo_historico) ... ok
+test_duplicata_e_orfao (testar.TestPlanilha.test_duplicata_e_orfao) ... ok
+test_estoque_negativo (testar.TestPlanilha.test_estoque_negativo) ... ok
+test_estorno_efetivo (testar.TestPlanilha.test_estorno_efetivo) ... ok
+test_pagar_resto (testar.TestPlanilha.test_pagar_resto) ... ok
+test_saldo_inicial_ausente (testar.TestPlanilha.test_saldo_inicial_ausente) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 103.580s
+
+OK
