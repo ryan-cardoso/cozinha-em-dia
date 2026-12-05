@@ -1,0 +1,8 @@
+OK Delivery_em_Dia_Demonstracao.xlsx: 10 valores conferidos, sem erros armazenados
+OK teste-cancel.xlsx: 6 valores conferidos, sem erros armazenados
+OK teste-purchase.xlsx: 4 valores conferidos, sem erros armazenados
+OK teste-receipt.xlsx: 3 valores conferidos, sem erros armazenados
+OK teste-bad-id.xlsx: 4 valores conferidos, sem erros armazenados
+OK teste-combo-qty.xlsx: 3 valores conferidos, sem erros armazenados
+OK teste-bad-combo.xlsx: 5 valores conferidos, sem erros armazenados
+Total: 35 valores de controle
