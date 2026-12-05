@@ -1,0 +1,23 @@
+name: Paleta hospedada do Cozinha em Dia
+on:
+  push:
+    branches: [qa/paleta-musgo-site-v28]
+permissions:
+  contents: read
+jobs:
+  paleta:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verificar sintaxe da interface e do cache offline
+        run: |
+          node --input-type=module --check < hosted-v28/app.js
+          node --check hosted-v28/sw.js
+      - name: Testar publicação, persistência e contraste da paleta opcional
+        run: node --test tests/hosted-v28-paleta.test.mjs
