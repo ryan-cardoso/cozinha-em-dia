@@ -1,0 +1,28 @@
+name: Piloto gestão comercial
+on:
+  push:
+    paths:
+      - 'pilotos/gestao-comercial/**'
+      - '.github/workflows/verificar-elovinze.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recalcular:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar ambiente de teste
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libreoffice-calc
+          python -m pip install openpyxl==3.1.5
+      - name: Recalcular e validar o XLSX
+        working-directory: pilotos/gestao-comercial
+        env:
+          ELOVINZE_XLSX: Gestao_Comercial_Demonstracao.xlsx
+        run: python -m unittest -v testar
