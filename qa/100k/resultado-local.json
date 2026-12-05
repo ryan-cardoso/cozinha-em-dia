@@ -1,0 +1,149 @@
+{
+  "project": "Cozinha em Dia",
+  "runtime": "v24.22.3",
+  "executed": 100000,
+  "passed": 100000,
+  "failed": 0,
+  "families": [
+    {
+      "name": "Dinheiro: formatação brasileira e limiar de total",
+      "executed": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Dinheiro: rejeição de separadores monetários impróprios",
+      "executed": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Vendas: pesos, unidades e arredondamento inteiro",
+      "executed": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Embalagens: conversão dimensional e quantidade reeditável",
+      "executed": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Calendário: data válida e janela de semana em 5.000 dias",
+      "executed": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Datas e pagamentos: cortes, vencimentos e casos inválidos",
+      "executed": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Precificação: limite mínimo conferido em centavos",
+      "executed": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Recebimentos: parcial, integral e taxa",
+      "executed": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Ajustes: abatimento, devolução e conciliação",
+      "executed": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Previsão: distingue conta planejada de entrada efetiva",
+      "executed": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Filtros: data, acentos, pendência e categoria",
+      "executed": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Fechamento: atualização após recebimento de outra data",
+      "executed": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Meta: progresso por centavo, com oráculo inteiro",
+      "executed": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Contas: competência e vencimento sem duplicar",
+      "executed": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Contas: fevereiro comum e bissexto voltam ao fim de março",
+      "executed": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "OCR textual: preço unitário com e sem total declarado",
+      "executed": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Vínculos OCR: conflito e respeito à unidade",
+      "executed": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Estoque: custo ponderado e saldo por lote em datas distintas",
+      "executed": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Restaurar: pagamento futuro não equivale a vencimento futuro",
+      "executed": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Restaurar: uma compra não pode ter duas representações",
+      "executed": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "examples": []
+    }
+  ]
+}
