@@ -1,5 +1,5 @@
 import {paymentsOf,remaining,refundsOf,reductionsOf} from './finance.mjs?v=20261204-validacao';
-import {parseDate,todayISO} from './calculations.mjs?v=20261204-validacao';
+import {parseDate,todayISO} from './calculations.mjs?v=20261205-correcoes';
 export function calendarGrid(iso){
  const d=parseDate(iso);if(!d)throw new Error('Data inválida');const year=d.getFullYear(),month=d.getMonth();
  const first=new Date(year,month,1,12),offset=(first.getDay()+6)%7,start=new Date(first);start.setDate(1-offset);

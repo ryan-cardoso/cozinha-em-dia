@@ -1,4 +1,4 @@
-import {unitInfo} from './calculations.mjs?v=20261204-validacao';
+import {unitInfo} from './calculations.mjs?v=20261205-correcoes';
 
 const validQuantity=n=>Number.isFinite(n)&&n>0&&n<=10000000&&Math.abs(n*1000-Math.round(n*1000))<1e-6;
 /** Calcula a quantidade em gramas, mililitros ou unidades sem supor equivalências. */

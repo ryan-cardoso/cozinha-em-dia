@@ -1,4 +1,4 @@
-import {recipeCost} from './calculations.mjs?v=20261204-validacao';
+import {recipeCost} from './calculations.mjs?v=20261205-correcoes';
 import {simulatePrice} from './pricing.mjs?v=20261204-validacao';
 
 export const menuChannels=[['direct','Balcão'],['message','WhatsApp'],['delivery','Delivery']];

@@ -1,0 +1,1001 @@
+Bateria,Grupo,Resultado,Cenários
+1,Centavos simples,passou,30
+2,Centavos simples,passou,30
+3,Centavos simples,passou,30
+4,Centavos simples,passou,30
+5,Centavos simples,passou,30
+6,Centavos simples,passou,30
+7,Centavos simples,passou,30
+8,Centavos simples,passou,30
+9,Centavos simples,passou,30
+10,Centavos simples,passou,30
+11,Vírgula com um dígito,passou,30
+12,Vírgula com um dígito,passou,30
+13,Vírgula com um dígito,passou,30
+14,Vírgula com um dígito,passou,30
+15,Vírgula com um dígito,passou,30
+16,Vírgula com um dígito,passou,30
+17,Vírgula com um dígito,passou,30
+18,Vírgula com um dígito,passou,30
+19,Vírgula com um dígito,passou,30
+20,Vírgula com um dígito,passou,30
+21,Milhares com centavos,passou,30
+22,Milhares com centavos,passou,30
+23,Milhares com centavos,passou,30
+24,Milhares com centavos,passou,30
+25,Milhares com centavos,passou,30
+26,Milhares com centavos,passou,30
+27,Milhares com centavos,passou,30
+28,Milhares com centavos,passou,30
+29,Milhares com centavos,passou,30
+30,Milhares com centavos,passou,30
+31,Ponto decimal em integração,passou,30
+32,Ponto decimal em integração,passou,30
+33,Ponto decimal em integração,passou,30
+34,Ponto decimal em integração,passou,30
+35,Ponto decimal em integração,passou,30
+36,Ponto decimal em integração,passou,30
+37,Ponto decimal em integração,passou,30
+38,Ponto decimal em integração,passou,30
+39,Ponto decimal em integração,passou,30
+40,Ponto decimal em integração,passou,30
+41,Espaço antes/depois do símbolo,passou,10
+42,Espaço antes/depois do símbolo,passou,10
+43,Espaço antes/depois do símbolo,passou,10
+44,Espaço antes/depois do símbolo,passou,10
+45,Espaço antes/depois do símbolo,passou,10
+46,Espaço antes/depois do símbolo,passou,10
+47,Espaço antes/depois do símbolo,passou,10
+48,Espaço antes/depois do símbolo,passou,10
+49,Espaço antes/depois do símbolo,passou,10
+50,Espaço antes/depois do símbolo,passou,10
+51,Lixo depois do dinheiro,passou,20
+52,Lixo depois do dinheiro,passou,20
+53,Lixo depois do dinheiro,passou,20
+54,Lixo depois do dinheiro,passou,20
+55,Lixo depois do dinheiro,passou,20
+56,Lixo depois do dinheiro,passou,20
+57,Lixo depois do dinheiro,passou,20
+58,Lixo depois do dinheiro,passou,20
+59,Lixo depois do dinheiro,passou,20
+60,Lixo depois do dinheiro,passou,20
+61,Acentos não viram dígitos,passou,10
+62,Acentos não viram dígitos,passou,10
+63,Acentos não viram dígitos,passou,10
+64,Acentos não viram dígitos,passou,10
+65,Acentos não viram dígitos,passou,10
+66,Acentos não viram dígitos,passou,10
+67,Acentos não viram dígitos,passou,10
+68,Acentos não viram dígitos,passou,10
+69,Acentos não viram dígitos,passou,10
+70,Acentos não viram dígitos,passou,10
+71,Três casas decimais não são dinheiro,passou,20
+72,Três casas decimais não são dinheiro,passou,20
+73,Três casas decimais não são dinheiro,passou,20
+74,Três casas decimais não são dinheiro,passou,20
+75,Três casas decimais não são dinheiro,passou,20
+76,Três casas decimais não são dinheiro,passou,20
+77,Três casas decimais não são dinheiro,passou,20
+78,Três casas decimais não são dinheiro,passou,20
+79,Três casas decimais não são dinheiro,passou,20
+80,Três casas decimais não são dinheiro,passou,20
+81,Valores no limite e fora da faixa,passou,12
+82,Valores no limite e fora da faixa,passou,12
+83,Valores no limite e fora da faixa,passou,12
+84,Valores no limite e fora da faixa,passou,12
+85,Valores no limite e fora da faixa,passou,12
+86,Valores no limite e fora da faixa,passou,12
+87,Valores no limite e fora da faixa,passou,12
+88,Valores no limite e fora da faixa,passou,12
+89,Valores no limite e fora da faixa,passou,12
+90,Valores no limite e fora da faixa,passou,12
+91,Milhar brasileiro sem centavos,passou,10
+92,Milhar brasileiro sem centavos,passou,10
+93,Milhar brasileiro sem centavos,passou,10
+94,Milhar brasileiro sem centavos,passou,10
+95,Milhar brasileiro sem centavos,passou,10
+96,Milhar brasileiro sem centavos,passou,10
+97,Milhar brasileiro sem centavos,passou,10
+98,Milhar brasileiro sem centavos,passou,10
+99,Milhar brasileiro sem centavos,passou,10
+100,Milhar brasileiro sem centavos,passou,10
+101,Balança: 1 a 100 g,passou,10
+102,Balança: 1 a 100 g,passou,10
+103,Balança: 1 a 100 g,passou,10
+104,Balança: 1 a 100 g,passou,10
+105,Balança: 1 a 100 g,passou,10
+106,Balança: 1 a 100 g,passou,10
+107,Balança: 1 a 100 g,passou,10
+108,Balança: 1 a 100 g,passou,10
+109,Balança: 1 a 100 g,passou,10
+110,Balança: 1 a 100 g,passou,10
+111,Unidade não aceita fração,passou,10
+112,Unidade não aceita fração,passou,10
+113,Unidade não aceita fração,passou,10
+114,Unidade não aceita fração,passou,10
+115,Unidade não aceita fração,passou,10
+116,Unidade não aceita fração,passou,10
+117,Unidade não aceita fração,passou,10
+118,Unidade não aceita fração,passou,10
+119,Unidade não aceita fração,passou,10
+120,Unidade não aceita fração,passou,10
+121,Valores de balança somam antes de arredondar,passou,30
+122,Valores de balança somam antes de arredondar,passou,30
+123,Valores de balança somam antes de arredondar,passou,30
+124,Valores de balança somam antes de arredondar,passou,30
+125,Valores de balança somam antes de arredondar,passou,30
+126,Valores de balança somam antes de arredondar,passou,30
+127,Valores de balança somam antes de arredondar,passou,30
+128,Valores de balança somam antes de arredondar,passou,30
+129,Valores de balança somam antes de arredondar,passou,30
+130,Valores de balança somam antes de arredondar,passou,30
+131,Quantidades no limite por unidade,passou,10
+132,Quantidades no limite por unidade,passou,10
+133,Quantidades no limite por unidade,passou,10
+134,Quantidades no limite por unidade,passou,10
+135,Quantidades no limite por unidade,passou,10
+136,Quantidades no limite por unidade,passou,10
+137,Quantidades no limite por unidade,passou,10
+138,Quantidades no limite por unidade,passou,10
+139,Quantidades no limite por unidade,passou,10
+140,Quantidades no limite por unidade,passou,10
+141,Valor zero de venda não vira registro,passou,10
+142,Valor zero de venda não vira registro,passou,10
+143,Valor zero de venda não vira registro,passou,10
+144,Valor zero de venda não vira registro,passou,10
+145,Valor zero de venda não vira registro,passou,10
+146,Valor zero de venda não vira registro,passou,10
+147,Valor zero de venda não vira registro,passou,10
+148,Valor zero de venda não vira registro,passou,10
+149,Valor zero de venda não vira registro,passou,10
+150,Valor zero de venda não vira registro,passou,10
+151,Venda além do limite preserva precisão,passou,10
+152,Venda além do limite preserva precisão,passou,10
+153,Venda além do limite preserva precisão,passou,10
+154,Venda além do limite preserva precisão,passou,10
+155,Venda além do limite preserva precisão,passou,10
+156,Venda além do limite preserva precisão,passou,10
+157,Venda além do limite preserva precisão,passou,10
+158,Venda além do limite preserva precisão,passou,10
+159,Venda além do limite preserva precisão,passou,10
+160,Venda além do limite preserva precisão,passou,10
+161,Preço sem taxa nem sobra é custo,passou,30
+162,Preço sem taxa nem sobra é custo,passou,30
+163,Preço sem taxa nem sobra é custo,passou,30
+164,Preço sem taxa nem sobra é custo,passou,30
+165,Preço sem taxa nem sobra é custo,passou,30
+166,Preço sem taxa nem sobra é custo,passou,30
+167,Preço sem taxa nem sobra é custo,passou,30
+168,Preço sem taxa nem sobra é custo,passou,30
+169,Preço sem taxa nem sobra é custo,passou,30
+170,Preço sem taxa nem sobra é custo,passou,30
+171,"Preço cobre custo, taxa e sobra",passou,30
+172,"Preço cobre custo, taxa e sobra",passou,30
+173,"Preço cobre custo, taxa e sobra",passou,30
+174,"Preço cobre custo, taxa e sobra",passou,30
+175,"Preço cobre custo, taxa e sobra",passou,30
+176,"Preço cobre custo, taxa e sobra",passou,30
+177,"Preço cobre custo, taxa e sobra",passou,30
+178,"Preço cobre custo, taxa e sobra",passou,30
+179,"Preço cobre custo, taxa e sobra",passou,30
+180,"Preço cobre custo, taxa e sobra",passou,30
+181,Sobra e taxa não podem somar 100%,passou,30
+182,Sobra e taxa não podem somar 100%,passou,30
+183,Sobra e taxa não podem somar 100%,passou,30
+184,Sobra e taxa não podem somar 100%,passou,30
+185,Sobra e taxa não podem somar 100%,passou,30
+186,Sobra e taxa não podem somar 100%,passou,30
+187,Sobra e taxa não podem somar 100%,passou,30
+188,Sobra e taxa não podem somar 100%,passou,30
+189,Sobra e taxa não podem somar 100%,passou,30
+190,Sobra e taxa não podem somar 100%,passou,30
+191,Vendas independentes não disparam aviso de duplicidade,passou,20
+192,Vendas independentes não disparam aviso de duplicidade,passou,20
+193,Vendas independentes não disparam aviso de duplicidade,passou,20
+194,Vendas independentes não disparam aviso de duplicidade,passou,20
+195,Vendas independentes não disparam aviso de duplicidade,passou,20
+196,Vendas independentes não disparam aviso de duplicidade,passou,20
+197,Vendas independentes não disparam aviso de duplicidade,passou,20
+198,Vendas independentes não disparam aviso de duplicidade,passou,20
+199,Vendas independentes não disparam aviso de duplicidade,passou,20
+200,Vendas independentes não disparam aviso de duplicidade,passou,20
+201,Dias impossíveis rejeitados,passou,24
+202,Dias impossíveis rejeitados,passou,24
+203,Dias impossíveis rejeitados,passou,24
+204,Dias impossíveis rejeitados,passou,24
+205,Dias impossíveis rejeitados,passou,24
+206,Dias impossíveis rejeitados,passou,24
+207,Dias impossíveis rejeitados,passou,24
+208,Dias impossíveis rejeitados,passou,24
+209,Dias impossíveis rejeitados,passou,24
+210,Dias impossíveis rejeitados,passou,24
+211,Fevereiro bissexto secular,passou,2
+212,Fevereiro bissexto secular,passou,2
+213,Fevereiro bissexto secular,passou,1
+214,Fevereiro bissexto secular,passou,1
+215,Fevereiro bissexto secular,passou,1
+216,Fevereiro bissexto secular,passou,1
+217,Fevereiro bissexto secular,passou,1
+218,Fevereiro bissexto secular,passou,1
+219,Fevereiro bissexto secular,passou,1
+220,Fevereiro bissexto secular,passou,1
+221,Início de semana é segunda e fim é domingo,passou,48
+222,Início de semana é segunda e fim é domingo,passou,48
+223,Início de semana é segunda e fim é domingo,passou,48
+224,Início de semana é segunda e fim é domingo,passou,48
+225,Início de semana é segunda e fim é domingo,passou,48
+226,Início de semana é segunda e fim é domingo,passou,48
+227,Início de semana é segunda e fim é domingo,passou,48
+228,Início de semana é segunda e fim é domingo,passou,48
+229,Início de semana é segunda e fim é domingo,passou,48
+230,Início de semana é segunda e fim é domingo,passou,48
+231,Mudança de mês preserva referência mensal,passou,24
+232,Mudança de mês preserva referência mensal,passou,24
+233,Mudança de mês preserva referência mensal,passou,24
+234,Mudança de mês preserva referência mensal,passou,24
+235,Mudança de mês preserva referência mensal,passou,24
+236,Mudança de mês preserva referência mensal,passou,24
+237,Mudança de mês preserva referência mensal,passou,24
+238,Mudança de mês preserva referência mensal,passou,24
+239,Mudança de mês preserva referência mensal,passou,24
+240,Mudança de mês preserva referência mensal,passou,24
+241,Todo mês tem uma grade com 42 datas únicas,passou,48
+242,Todo mês tem uma grade com 42 datas únicas,passou,48
+243,Todo mês tem uma grade com 42 datas únicas,passou,48
+244,Todo mês tem uma grade com 42 datas únicas,passou,48
+245,Todo mês tem uma grade com 42 datas únicas,passou,48
+246,Todo mês tem uma grade com 42 datas únicas,passou,48
+247,Todo mês tem uma grade com 42 datas únicas,passou,48
+248,Todo mês tem uma grade com 42 datas únicas,passou,48
+249,Todo mês tem uma grade com 42 datas únicas,passou,48
+250,Todo mês tem uma grade com 42 datas únicas,passou,48
+251,Dia civil cruza o ano sem virar 30/12,passou,8
+252,Dia civil cruza o ano sem virar 30/12,passou,8
+253,Dia civil cruza o ano sem virar 30/12,passou,8
+254,Dia civil cruza o ano sem virar 30/12,passou,8
+255,Dia civil cruza o ano sem virar 30/12,passou,8
+256,Dia civil cruza o ano sem virar 30/12,passou,8
+257,Dia civil cruza o ano sem virar 30/12,passou,8
+258,Dia civil cruza o ano sem virar 30/12,passou,8
+259,Dia civil cruza o ano sem virar 30/12,passou,8
+260,Dia civil cruza o ano sem virar 30/12,passou,8
+261,Vencimento de janeiro ajustado em fevereiro,passou,8
+262,Vencimento de janeiro ajustado em fevereiro,passou,8
+263,Vencimento de janeiro ajustado em fevereiro,passou,8
+264,Vencimento de janeiro ajustado em fevereiro,passou,8
+265,Vencimento de janeiro ajustado em fevereiro,passou,8
+266,Vencimento de janeiro ajustado em fevereiro,passou,8
+267,Vencimento de janeiro ajustado em fevereiro,passou,8
+268,Vencimento de janeiro ajustado em fevereiro,passou,8
+269,Vencimento de janeiro ajustado em fevereiro,passou,8
+270,Vencimento de janeiro ajustado em fevereiro,passou,8
+271,Pagamento antes do lançamento é recusado,passou,12
+272,Pagamento antes do lançamento é recusado,passou,12
+273,Pagamento antes do lançamento é recusado,passou,12
+274,Pagamento antes do lançamento é recusado,passou,12
+275,Pagamento antes do lançamento é recusado,passou,12
+276,Pagamento antes do lançamento é recusado,passou,12
+277,Pagamento antes do lançamento é recusado,passou,12
+278,Pagamento antes do lançamento é recusado,passou,12
+279,Pagamento antes do lançamento é recusado,passou,12
+280,Pagamento antes do lançamento é recusado,passou,12
+281,Pagamento futuro não se confunde com vencimento,passou,12
+282,Pagamento futuro não se confunde com vencimento,passou,12
+283,Pagamento futuro não se confunde com vencimento,passou,12
+284,Pagamento futuro não se confunde com vencimento,passou,12
+285,Pagamento futuro não se confunde com vencimento,passou,12
+286,Pagamento futuro não se confunde com vencimento,passou,12
+287,Pagamento futuro não se confunde com vencimento,passou,12
+288,Pagamento futuro não se confunde com vencimento,passou,12
+289,Pagamento futuro não se confunde com vencimento,passou,12
+290,Pagamento futuro não se confunde com vencimento,passou,12
+291,Calendário mostra vencimento pendente em outro dia,passou,12
+292,Calendário mostra vencimento pendente em outro dia,passou,12
+293,Calendário mostra vencimento pendente em outro dia,passou,12
+294,Calendário mostra vencimento pendente em outro dia,passou,12
+295,Calendário mostra vencimento pendente em outro dia,passou,12
+296,Calendário mostra vencimento pendente em outro dia,passou,12
+297,Calendário mostra vencimento pendente em outro dia,passou,12
+298,Calendário mostra vencimento pendente em outro dia,passou,12
+299,Calendário mostra vencimento pendente em outro dia,passou,12
+300,Calendário mostra vencimento pendente em outro dia,passou,12
+301,Saldo aberto desce após recebimento parcial,passou,30
+302,Saldo aberto desce após recebimento parcial,passou,30
+303,Saldo aberto desce após recebimento parcial,passou,30
+304,Saldo aberto desce após recebimento parcial,passou,30
+305,Saldo aberto desce após recebimento parcial,passou,30
+306,Saldo aberto desce após recebimento parcial,passou,30
+307,Saldo aberto desce após recebimento parcial,passou,30
+308,Saldo aberto desce após recebimento parcial,passou,30
+309,Saldo aberto desce após recebimento parcial,passou,30
+310,Saldo aberto desce após recebimento parcial,passou,30
+311,Recebimento integral zera pendência,passou,30
+312,Recebimento integral zera pendência,passou,30
+313,Recebimento integral zera pendência,passou,30
+314,Recebimento integral zera pendência,passou,30
+315,Recebimento integral zera pendência,passou,30
+316,Recebimento integral zera pendência,passou,30
+317,Recebimento integral zera pendência,passou,30
+318,Recebimento integral zera pendência,passou,30
+319,Recebimento integral zera pendência,passou,30
+320,Recebimento integral zera pendência,passou,30
+321,Saldo vencido não é caixa recebido,passou,30
+322,Saldo vencido não é caixa recebido,passou,30
+323,Saldo vencido não é caixa recebido,passou,30
+324,Saldo vencido não é caixa recebido,passou,30
+325,Saldo vencido não é caixa recebido,passou,30
+326,Saldo vencido não é caixa recebido,passou,30
+327,Saldo vencido não é caixa recebido,passou,30
+328,Saldo vencido não é caixa recebido,passou,30
+329,Saldo vencido não é caixa recebido,passou,30
+330,Saldo vencido não é caixa recebido,passou,30
+331,Taxa conhecida reduz líquido e não faturamento,passou,30
+332,Taxa conhecida reduz líquido e não faturamento,passou,30
+333,Taxa conhecida reduz líquido e não faturamento,passou,30
+334,Taxa conhecida reduz líquido e não faturamento,passou,30
+335,Taxa conhecida reduz líquido e não faturamento,passou,30
+336,Taxa conhecida reduz líquido e não faturamento,passou,30
+337,Taxa conhecida reduz líquido e não faturamento,passou,30
+338,Taxa conhecida reduz líquido e não faturamento,passou,30
+339,Taxa conhecida reduz líquido e não faturamento,passou,30
+340,Taxa conhecida reduz líquido e não faturamento,passou,30
+341,Venda anterior recebida hoje conta só no caixa de hoje,passou,30
+342,Venda anterior recebida hoje conta só no caixa de hoje,passou,30
+343,Venda anterior recebida hoje conta só no caixa de hoje,passou,30
+344,Venda anterior recebida hoje conta só no caixa de hoje,passou,30
+345,Venda anterior recebida hoje conta só no caixa de hoje,passou,30
+346,Venda anterior recebida hoje conta só no caixa de hoje,passou,30
+347,Venda anterior recebida hoje conta só no caixa de hoje,passou,30
+348,Venda anterior recebida hoje conta só no caixa de hoje,passou,30
+349,Venda anterior recebida hoje conta só no caixa de hoje,passou,30
+350,Venda anterior recebida hoje conta só no caixa de hoje,passou,30
+351,Abatimento não gera dinheiro devolvido sozinho,passou,30
+352,Abatimento não gera dinheiro devolvido sozinho,passou,30
+353,Abatimento não gera dinheiro devolvido sozinho,passou,30
+354,Abatimento não gera dinheiro devolvido sozinho,passou,30
+355,Abatimento não gera dinheiro devolvido sozinho,passou,30
+356,Abatimento não gera dinheiro devolvido sozinho,passou,30
+357,Abatimento não gera dinheiro devolvido sozinho,passou,30
+358,Abatimento não gera dinheiro devolvido sozinho,passou,30
+359,Abatimento não gera dinheiro devolvido sozinho,passou,30
+360,Abatimento não gera dinheiro devolvido sozinho,passou,30
+361,Devolução acima do crédito é recusada,passou,20
+362,Devolução acima do crédito é recusada,passou,20
+363,Devolução acima do crédito é recusada,passou,20
+364,Devolução acima do crédito é recusada,passou,20
+365,Devolução acima do crédito é recusada,passou,20
+366,Devolução acima do crédito é recusada,passou,20
+367,Devolução acima do crédito é recusada,passou,20
+368,Devolução acima do crédito é recusada,passou,20
+369,Devolução acima do crédito é recusada,passou,20
+370,Devolução acima do crédito é recusada,passou,20
+371,Devolução anterior ao abatimento é recusada,passou,20
+372,Devolução anterior ao abatimento é recusada,passou,20
+373,Devolução anterior ao abatimento é recusada,passou,20
+374,Devolução anterior ao abatimento é recusada,passou,20
+375,Devolução anterior ao abatimento é recusada,passou,20
+376,Devolução anterior ao abatimento é recusada,passou,20
+377,Devolução anterior ao abatimento é recusada,passou,20
+378,Devolução anterior ao abatimento é recusada,passou,20
+379,Devolução anterior ao abatimento é recusada,passou,20
+380,Devolução anterior ao abatimento é recusada,passou,20
+381,Devolução posterior entra no dia certo,passou,20
+382,Devolução posterior entra no dia certo,passou,20
+383,Devolução posterior entra no dia certo,passou,20
+384,Devolução posterior entra no dia certo,passou,20
+385,Devolução posterior entra no dia certo,passou,20
+386,Devolução posterior entra no dia certo,passou,20
+387,Devolução posterior entra no dia certo,passou,20
+388,Devolução posterior entra no dia certo,passou,20
+389,Devolução posterior entra no dia certo,passou,20
+390,Devolução posterior entra no dia certo,passou,20
+391,Projeção mostra aberto com vencimento incluso uma vez,passou,30
+392,Projeção mostra aberto com vencimento incluso uma vez,passou,30
+393,Projeção mostra aberto com vencimento incluso uma vez,passou,30
+394,Projeção mostra aberto com vencimento incluso uma vez,passou,30
+395,Projeção mostra aberto com vencimento incluso uma vez,passou,30
+396,Projeção mostra aberto com vencimento incluso uma vez,passou,30
+397,Projeção mostra aberto com vencimento incluso uma vez,passou,30
+398,Projeção mostra aberto com vencimento incluso uma vez,passou,30
+399,Projeção mostra aberto com vencimento incluso uma vez,passou,30
+400,Projeção mostra aberto com vencimento incluso uma vez,passou,30
+401,Progresso conserva centavos restantes,passou,30
+402,Progresso conserva centavos restantes,passou,30
+403,Progresso conserva centavos restantes,passou,30
+404,Progresso conserva centavos restantes,passou,30
+405,Progresso conserva centavos restantes,passou,30
+406,Progresso conserva centavos restantes,passou,30
+407,Progresso conserva centavos restantes,passou,30
+408,Progresso conserva centavos restantes,passou,30
+409,Progresso conserva centavos restantes,passou,30
+410,Progresso conserva centavos restantes,passou,30
+411,Alvo atingido exibe somente o excesso correto,passou,30
+412,Alvo atingido exibe somente o excesso correto,passou,30
+413,Alvo atingido exibe somente o excesso correto,passou,30
+414,Alvo atingido exibe somente o excesso correto,passou,30
+415,Alvo atingido exibe somente o excesso correto,passou,30
+416,Alvo atingido exibe somente o excesso correto,passou,30
+417,Alvo atingido exibe somente o excesso correto,passou,30
+418,Alvo atingido exibe somente o excesso correto,passou,30
+419,Alvo atingido exibe somente o excesso correto,passou,30
+420,Alvo atingido exibe somente o excesso correto,passou,30
+421,Meta sem faturamento não tem 100%,passou,20
+422,Meta sem faturamento não tem 100%,passou,20
+423,Meta sem faturamento não tem 100%,passou,20
+424,Meta sem faturamento não tem 100%,passou,20
+425,Meta sem faturamento não tem 100%,passou,20
+426,Meta sem faturamento não tem 100%,passou,20
+427,Meta sem faturamento não tem 100%,passou,20
+428,Meta sem faturamento não tem 100%,passou,20
+429,Meta sem faturamento não tem 100%,passou,20
+430,Meta sem faturamento não tem 100%,passou,20
+431,Compras antecipadas nunca viram alvo automático,passou,24
+432,Compras antecipadas nunca viram alvo automático,passou,24
+433,Compras antecipadas nunca viram alvo automático,passou,24
+434,Compras antecipadas nunca viram alvo automático,passou,24
+435,Compras antecipadas nunca viram alvo automático,passou,24
+436,Compras antecipadas nunca viram alvo automático,passou,24
+437,Compras antecipadas nunca viram alvo automático,passou,24
+438,Compras antecipadas nunca viram alvo automático,passou,24
+439,Compras antecipadas nunca viram alvo automático,passou,24
+440,Compras antecipadas nunca viram alvo automático,passou,24
+441,Alvo manual de custos não depende de compra,passou,24
+442,Alvo manual de custos não depende de compra,passou,24
+443,Alvo manual de custos não depende de compra,passou,24
+444,Alvo manual de custos não depende de compra,passou,24
+445,Alvo manual de custos não depende de compra,passou,24
+446,Alvo manual de custos não depende de compra,passou,24
+447,Alvo manual de custos não depende de compra,passou,24
+448,Alvo manual de custos não depende de compra,passou,24
+449,Alvo manual de custos não depende de compra,passou,24
+450,Alvo manual de custos não depende de compra,passou,24
+451,Feriado no calendário reduz dias abertos,passou,12
+452,Feriado no calendário reduz dias abertos,passou,12
+453,Feriado no calendário reduz dias abertos,passou,12
+454,Feriado no calendário reduz dias abertos,passou,12
+455,Feriado no calendário reduz dias abertos,passou,12
+456,Feriado no calendário reduz dias abertos,passou,12
+457,Feriado no calendário reduz dias abertos,passou,12
+458,Feriado no calendário reduz dias abertos,passou,12
+459,Feriado no calendário reduz dias abertos,passou,12
+460,Feriado no calendário reduz dias abertos,passou,12
+461,Meta estimada permanece quando entra venda a prazo,passou,16
+462,Meta estimada permanece quando entra venda a prazo,passou,16
+463,Meta estimada permanece quando entra venda a prazo,passou,16
+464,Meta estimada permanece quando entra venda a prazo,passou,16
+465,Meta estimada permanece quando entra venda a prazo,passou,16
+466,Meta estimada permanece quando entra venda a prazo,passou,16
+467,Meta estimada permanece quando entra venda a prazo,passou,16
+468,Meta estimada permanece quando entra venda a prazo,passou,16
+469,Meta estimada permanece quando entra venda a prazo,passou,16
+470,Meta estimada permanece quando entra venda a prazo,passou,16
+471,Conta com vencimento no mês seguinte já consta da competência,passou,10
+472,Conta com vencimento no mês seguinte já consta da competência,passou,10
+473,Conta com vencimento no mês seguinte já consta da competência,passou,10
+474,Conta com vencimento no mês seguinte já consta da competência,passou,10
+475,Conta com vencimento no mês seguinte já consta da competência,passou,10
+476,Conta com vencimento no mês seguinte já consta da competência,passou,10
+477,Conta com vencimento no mês seguinte já consta da competência,passou,10
+478,Conta com vencimento no mês seguinte já consta da competência,passou,10
+479,Conta com vencimento no mês seguinte já consta da competência,passou,10
+480,Conta com vencimento no mês seguinte já consta da competência,passou,10
+481,Próximo vencimento recupera último dia após fevereiro,passou,4
+482,Próximo vencimento recupera último dia após fevereiro,passou,4
+483,Próximo vencimento recupera último dia após fevereiro,passou,4
+484,Próximo vencimento recupera último dia após fevereiro,passou,4
+485,Próximo vencimento recupera último dia após fevereiro,passou,4
+486,Próximo vencimento recupera último dia após fevereiro,passou,4
+487,Próximo vencimento recupera último dia após fevereiro,passou,4
+488,Próximo vencimento recupera último dia após fevereiro,passou,4
+489,Próximo vencimento recupera último dia após fevereiro,passou,4
+490,Próximo vencimento recupera último dia após fevereiro,passou,4
+491,Conta já cadastrada no mesmo mês não aparece de novo,passou,12
+492,Conta já cadastrada no mesmo mês não aparece de novo,passou,12
+493,Conta já cadastrada no mesmo mês não aparece de novo,passou,12
+494,Conta já cadastrada no mesmo mês não aparece de novo,passou,12
+495,Conta já cadastrada no mesmo mês não aparece de novo,passou,12
+496,Conta já cadastrada no mesmo mês não aparece de novo,passou,12
+497,Conta já cadastrada no mesmo mês não aparece de novo,passou,12
+498,Conta já cadastrada no mesmo mês não aparece de novo,passou,12
+499,Conta já cadastrada no mesmo mês não aparece de novo,passou,12
+500,Conta já cadastrada no mesmo mês não aparece de novo,passou,12
+501,Caixas em kg convertem para gramas,passou,30
+502,Caixas em kg convertem para gramas,passou,30
+503,Caixas em kg convertem para gramas,passou,30
+504,Caixas em kg convertem para gramas,passou,30
+505,Caixas em kg convertem para gramas,passou,30
+506,Caixas em kg convertem para gramas,passou,30
+507,Caixas em kg convertem para gramas,passou,30
+508,Caixas em kg convertem para gramas,passou,30
+509,Caixas em kg convertem para gramas,passou,30
+510,Caixas em kg convertem para gramas,passou,30
+511,Lítros não passam como ingrediente de peso,passou,12
+512,Lítros não passam como ingrediente de peso,passou,12
+513,Lítros não passam como ingrediente de peso,passou,12
+514,Lítros não passam como ingrediente de peso,passou,12
+515,Lítros não passam como ingrediente de peso,passou,12
+516,Lítros não passam como ingrediente de peso,passou,12
+517,Lítros não passam como ingrediente de peso,passou,12
+518,Lítros não passam como ingrediente de peso,passou,12
+519,Lítros não passam como ingrediente de peso,passou,12
+520,Lítros não passam como ingrediente de peso,passou,12
+521,Conversão de pacote permanece estável na edição,passou,24
+522,Conversão de pacote permanece estável na edição,passou,24
+523,Conversão de pacote permanece estável na edição,passou,24
+524,Conversão de pacote permanece estável na edição,passou,24
+525,Conversão de pacote permanece estável na edição,passou,24
+526,Conversão de pacote permanece estável na edição,passou,24
+527,Conversão de pacote permanece estável na edição,passou,24
+528,Conversão de pacote permanece estável na edição,passou,24
+529,Conversão de pacote permanece estável na edição,passou,24
+530,Conversão de pacote permanece estável na edição,passou,24
+531,Sem contagem física o saldo não é declarado conhecido,passou,24
+532,Sem contagem física o saldo não é declarado conhecido,passou,24
+533,Sem contagem física o saldo não é declarado conhecido,passou,24
+534,Sem contagem física o saldo não é declarado conhecido,passou,24
+535,Sem contagem física o saldo não é declarado conhecido,passou,24
+536,Sem contagem física o saldo não é declarado conhecido,passou,24
+537,Sem contagem física o saldo não é declarado conhecido,passou,24
+538,Sem contagem física o saldo não é declarado conhecido,passou,24
+539,Sem contagem física o saldo não é declarado conhecido,passou,24
+540,Sem contagem física o saldo não é declarado conhecido,passou,24
+541,Compra depois da contagem aumenta estoque conhecido,passou,24
+542,Compra depois da contagem aumenta estoque conhecido,passou,24
+543,Compra depois da contagem aumenta estoque conhecido,passou,24
+544,Compra depois da contagem aumenta estoque conhecido,passou,24
+545,Compra depois da contagem aumenta estoque conhecido,passou,24
+546,Compra depois da contagem aumenta estoque conhecido,passou,24
+547,Compra depois da contagem aumenta estoque conhecido,passou,24
+548,Compra depois da contagem aumenta estoque conhecido,passou,24
+549,Compra depois da contagem aumenta estoque conhecido,passou,24
+550,Compra depois da contagem aumenta estoque conhecido,passou,24
+551,Venda com receita baixa quantidade e não usa unidades como kg,passou,24
+552,Venda com receita baixa quantidade e não usa unidades como kg,passou,24
+553,Venda com receita baixa quantidade e não usa unidades como kg,passou,24
+554,Venda com receita baixa quantidade e não usa unidades como kg,passou,24
+555,Venda com receita baixa quantidade e não usa unidades como kg,passou,24
+556,Venda com receita baixa quantidade e não usa unidades como kg,passou,24
+557,Venda com receita baixa quantidade e não usa unidades como kg,passou,24
+558,Venda com receita baixa quantidade e não usa unidades como kg,passou,24
+559,Venda com receita baixa quantidade e não usa unidades como kg,passou,24
+560,Venda com receita baixa quantidade e não usa unidades como kg,passou,24
+561,Aumento de compra não altera snapshot já gravado,passou,24
+562,Aumento de compra não altera snapshot já gravado,passou,24
+563,Aumento de compra não altera snapshot já gravado,passou,24
+564,Aumento de compra não altera snapshot já gravado,passou,24
+565,Aumento de compra não altera snapshot já gravado,passou,24
+566,Aumento de compra não altera snapshot já gravado,passou,24
+567,Aumento de compra não altera snapshot já gravado,passou,24
+568,Aumento de compra não altera snapshot já gravado,passou,24
+569,Aumento de compra não altera snapshot já gravado,passou,24
+570,Aumento de compra não altera snapshot já gravado,passou,24
+571,Custo desconhecido não aparece como preço zero,passou,20
+572,Custo desconhecido não aparece como preço zero,passou,20
+573,Custo desconhecido não aparece como preço zero,passou,20
+574,Custo desconhecido não aparece como preço zero,passou,20
+575,Custo desconhecido não aparece como preço zero,passou,20
+576,Custo desconhecido não aparece como preço zero,passou,20
+577,Custo desconhecido não aparece como preço zero,passou,20
+578,Custo desconhecido não aparece como preço zero,passou,20
+579,Custo desconhecido não aparece como preço zero,passou,20
+580,Custo desconhecido não aparece como preço zero,passou,20
+581,Contagem baixa sem baixas desconhecidas gera alerta firme,passou,20
+582,Contagem baixa sem baixas desconhecidas gera alerta firme,passou,20
+583,Contagem baixa sem baixas desconhecidas gera alerta firme,passou,20
+584,Contagem baixa sem baixas desconhecidas gera alerta firme,passou,20
+585,Contagem baixa sem baixas desconhecidas gera alerta firme,passou,20
+586,Contagem baixa sem baixas desconhecidas gera alerta firme,passou,20
+587,Contagem baixa sem baixas desconhecidas gera alerta firme,passou,20
+588,Contagem baixa sem baixas desconhecidas gera alerta firme,passou,20
+589,Contagem baixa sem baixas desconhecidas gera alerta firme,passou,20
+590,Contagem baixa sem baixas desconhecidas gera alerta firme,passou,20
+591,Preço ponderado não inclui compras futuras,passou,24
+592,Preço ponderado não inclui compras futuras,passou,24
+593,Preço ponderado não inclui compras futuras,passou,24
+594,Preço ponderado não inclui compras futuras,passou,24
+595,Preço ponderado não inclui compras futuras,passou,24
+596,Preço ponderado não inclui compras futuras,passou,24
+597,Preço ponderado não inclui compras futuras,passou,24
+598,Preço ponderado não inclui compras futuras,passou,24
+599,Preço ponderado não inclui compras futuras,passou,24
+600,Preço ponderado não inclui compras futuras,passou,24
+601,Somente rótulo de total com data em nota simples,passou,16
+602,Somente rótulo de total com data em nota simples,passou,16
+603,Somente rótulo de total com data em nota simples,passou,16
+604,Somente rótulo de total com data em nota simples,passou,16
+605,Somente rótulo de total com data em nota simples,passou,16
+606,Somente rótulo de total com data em nota simples,passou,16
+607,Somente rótulo de total com data em nota simples,passou,16
+608,Somente rótulo de total com data em nota simples,passou,16
+609,Somente rótulo de total com data em nota simples,passou,16
+610,Somente rótulo de total com data em nota simples,passou,16
+611,Dois totais diferentes geram ambiguidades,passou,16
+612,Dois totais diferentes geram ambiguidades,passou,16
+613,Dois totais diferentes geram ambiguidades,passou,16
+614,Dois totais diferentes geram ambiguidades,passou,16
+615,Dois totais diferentes geram ambiguidades,passou,16
+616,Dois totais diferentes geram ambiguidades,passou,16
+617,Dois totais diferentes geram ambiguidades,passou,16
+618,Dois totais diferentes geram ambiguidades,passou,16
+619,Dois totais diferentes geram ambiguidades,passou,16
+620,Dois totais diferentes geram ambiguidades,passou,16
+621,Metadados da nota não entram como ingredientes,passou,16
+622,Metadados da nota não entram como ingredientes,passou,16
+623,Metadados da nota não entram como ingredientes,passou,16
+624,Metadados da nota não entram como ingredientes,passou,16
+625,Metadados da nota não entram como ingredientes,passou,16
+626,Metadados da nota não entram como ingredientes,passou,16
+627,Metadados da nota não entram como ingredientes,passou,16
+628,Metadados da nota não entram como ingredientes,passou,16
+629,Metadados da nota não entram como ingredientes,passou,16
+630,Metadados da nota não entram como ingredientes,passou,16
+631,Último valor explícito da linha é total do item,passou,16
+632,Último valor explícito da linha é total do item,passou,16
+633,Último valor explícito da linha é total do item,passou,16
+634,Último valor explícito da linha é total do item,passou,16
+635,Último valor explícito da linha é total do item,passou,16
+636,Último valor explícito da linha é total do item,passou,16
+637,Último valor explícito da linha é total do item,passou,16
+638,Último valor explícito da linha é total do item,passou,16
+639,Último valor explícito da linha é total do item,passou,16
+640,Último valor explícito da linha é total do item,passou,16
+641,Preço unitário precedido por x não é total da linha,passou,16
+642,Preço unitário precedido por x não é total da linha,passou,16
+643,Preço unitário precedido por x não é total da linha,passou,16
+644,Preço unitário precedido por x não é total da linha,passou,16
+645,Preço unitário precedido por x não é total da linha,passou,16
+646,Preço unitário precedido por x não é total da linha,passou,16
+647,Preço unitário precedido por x não é total da linha,passou,16
+648,Preço unitário precedido por x não é total da linha,passou,16
+649,Preço unitário precedido por x não é total da linha,passou,16
+650,Preço unitário precedido por x não é total da linha,passou,16
+651,Normalização ignora acento e caixa,passou,16
+652,Normalização ignora acento e caixa,passou,16
+653,Normalização ignora acento e caixa,passou,16
+654,Normalização ignora acento e caixa,passou,16
+655,Normalização ignora acento e caixa,passou,16
+656,Normalização ignora acento e caixa,passou,16
+657,Normalização ignora acento e caixa,passou,16
+658,Normalização ignora acento e caixa,passou,16
+659,Normalização ignora acento e caixa,passou,16
+660,Normalização ignora acento e caixa,passou,16
+661,Unidade insuficiente não resolve homônimo,passou,16
+662,Unidade insuficiente não resolve homônimo,passou,16
+663,Unidade insuficiente não resolve homônimo,passou,16
+664,Unidade insuficiente não resolve homônimo,passou,16
+665,Unidade insuficiente não resolve homônimo,passou,16
+666,Unidade insuficiente não resolve homônimo,passou,16
+667,Unidade insuficiente não resolve homônimo,passou,16
+668,Unidade insuficiente não resolve homônimo,passou,16
+669,Unidade insuficiente não resolve homônimo,passou,16
+670,Unidade insuficiente não resolve homônimo,passou,16
+671,Vínculo manual que ficou em branco não reaparece no rascunho,passou,16
+672,Vínculo manual que ficou em branco não reaparece no rascunho,passou,16
+673,Vínculo manual que ficou em branco não reaparece no rascunho,passou,16
+674,Vínculo manual que ficou em branco não reaparece no rascunho,passou,16
+675,Vínculo manual que ficou em branco não reaparece no rascunho,passou,16
+676,Vínculo manual que ficou em branco não reaparece no rascunho,passou,16
+677,Vínculo manual que ficou em branco não reaparece no rascunho,passou,16
+678,Vínculo manual que ficou em branco não reaparece no rascunho,passou,16
+679,Vínculo manual que ficou em branco não reaparece no rascunho,passou,16
+680,Vínculo manual que ficou em branco não reaparece no rascunho,passou,16
+681,Ambiguidade nova suspende vínculo antigo de nota,passou,16
+682,Ambiguidade nova suspende vínculo antigo de nota,passou,16
+683,Ambiguidade nova suspende vínculo antigo de nota,passou,16
+684,Ambiguidade nova suspende vínculo antigo de nota,passou,16
+685,Ambiguidade nova suspende vínculo antigo de nota,passou,16
+686,Ambiguidade nova suspende vínculo antigo de nota,passou,16
+687,Ambiguidade nova suspende vínculo antigo de nota,passou,16
+688,Ambiguidade nova suspende vínculo antigo de nota,passou,16
+689,Ambiguidade nova suspende vínculo antigo de nota,passou,16
+690,Ambiguidade nova suspende vínculo antigo de nota,passou,16
+691,Revisão de vínculo inequívoco substitui o anterior,passou,16
+692,Revisão de vínculo inequívoco substitui o anterior,passou,16
+693,Revisão de vínculo inequívoco substitui o anterior,passou,16
+694,Revisão de vínculo inequívoco substitui o anterior,passou,16
+695,Revisão de vínculo inequívoco substitui o anterior,passou,16
+696,Revisão de vínculo inequívoco substitui o anterior,passou,16
+697,Revisão de vínculo inequívoco substitui o anterior,passou,16
+698,Revisão de vínculo inequívoco substitui o anterior,passou,16
+699,Revisão de vínculo inequívoco substitui o anterior,passou,16
+700,Revisão de vínculo inequívoco substitui o anterior,passou,16
+701,Ordem física dos registros não muda assinatura,passou,20
+702,Ordem física dos registros não muda assinatura,passou,20
+703,Ordem física dos registros não muda assinatura,passou,20
+704,Ordem física dos registros não muda assinatura,passou,20
+705,Ordem física dos registros não muda assinatura,passou,20
+706,Ordem física dos registros não muda assinatura,passou,20
+707,Ordem física dos registros não muda assinatura,passou,20
+708,Ordem física dos registros não muda assinatura,passou,20
+709,Ordem física dos registros não muda assinatura,passou,20
+710,Ordem física dos registros não muda assinatura,passou,20
+711,Variação de um centavo quebra conferência anterior,passou,20
+712,Variação de um centavo quebra conferência anterior,passou,20
+713,Variação de um centavo quebra conferência anterior,passou,20
+714,Variação de um centavo quebra conferência anterior,passou,20
+715,Variação de um centavo quebra conferência anterior,passou,20
+716,Variação de um centavo quebra conferência anterior,passou,20
+717,Variação de um centavo quebra conferência anterior,passou,20
+718,Variação de um centavo quebra conferência anterior,passou,20
+719,Variação de um centavo quebra conferência anterior,passou,20
+720,Variação de um centavo quebra conferência anterior,passou,20
+721,Conferência sem vendas vira desatualizada com nova venda,passou,20
+722,Conferência sem vendas vira desatualizada com nova venda,passou,20
+723,Conferência sem vendas vira desatualizada com nova venda,passou,20
+724,Conferência sem vendas vira desatualizada com nova venda,passou,20
+725,Conferência sem vendas vira desatualizada com nova venda,passou,20
+726,Conferência sem vendas vira desatualizada com nova venda,passou,20
+727,Conferência sem vendas vira desatualizada com nova venda,passou,20
+728,Conferência sem vendas vira desatualizada com nova venda,passou,20
+729,Conferência sem vendas vira desatualizada com nova venda,passou,20
+730,Conferência sem vendas vira desatualizada com nova venda,passou,20
+731,Alterar vencimento aparece na próxima conferência,passou,16
+732,Alterar vencimento aparece na próxima conferência,passou,16
+733,Alterar vencimento aparece na próxima conferência,passou,16
+734,Alterar vencimento aparece na próxima conferência,passou,16
+735,Alterar vencimento aparece na próxima conferência,passou,16
+736,Alterar vencimento aparece na próxima conferência,passou,16
+737,Alterar vencimento aparece na próxima conferência,passou,16
+738,Alterar vencimento aparece na próxima conferência,passou,16
+739,Alterar vencimento aparece na próxima conferência,passou,16
+740,Alterar vencimento aparece na próxima conferência,passou,16
+741,Quitação posterior sinaliza mudança na pendência exibida,passou,16
+742,Quitação posterior sinaliza mudança na pendência exibida,passou,16
+743,Quitação posterior sinaliza mudança na pendência exibida,passou,16
+744,Quitação posterior sinaliza mudança na pendência exibida,passou,16
+745,Quitação posterior sinaliza mudança na pendência exibida,passou,16
+746,Quitação posterior sinaliza mudança na pendência exibida,passou,16
+747,Quitação posterior sinaliza mudança na pendência exibida,passou,16
+748,Quitação posterior sinaliza mudança na pendência exibida,passou,16
+749,Quitação posterior sinaliza mudança na pendência exibida,passou,16
+750,Quitação posterior sinaliza mudança na pendência exibida,passou,16
+751,Filtrar por caixa e acento encontra o mesmo nome,passou,24
+752,Filtrar por caixa e acento encontra o mesmo nome,passou,24
+753,Filtrar por caixa e acento encontra o mesmo nome,passou,24
+754,Filtrar por caixa e acento encontra o mesmo nome,passou,24
+755,Filtrar por caixa e acento encontra o mesmo nome,passou,24
+756,Filtrar por caixa e acento encontra o mesmo nome,passou,24
+757,Filtrar por caixa e acento encontra o mesmo nome,passou,24
+758,Filtrar por caixa e acento encontra o mesmo nome,passou,24
+759,Filtrar por caixa e acento encontra o mesmo nome,passou,24
+760,Filtrar por caixa e acento encontra o mesmo nome,passou,24
+761,Busca de intervalo inclui ambas as pontas,passou,24
+762,Busca de intervalo inclui ambas as pontas,passou,24
+763,Busca de intervalo inclui ambas as pontas,passou,24
+764,Busca de intervalo inclui ambas as pontas,passou,24
+765,Busca de intervalo inclui ambas as pontas,passou,24
+766,Busca de intervalo inclui ambas as pontas,passou,24
+767,Busca de intervalo inclui ambas as pontas,passou,24
+768,Busca de intervalo inclui ambas as pontas,passou,24
+769,Busca de intervalo inclui ambas as pontas,passou,24
+770,Busca de intervalo inclui ambas as pontas,passou,24
+771,Filtro não confunde conta com venda aberta,passou,24
+772,Filtro não confunde conta com venda aberta,passou,24
+773,Filtro não confunde conta com venda aberta,passou,24
+774,Filtro não confunde conta com venda aberta,passou,24
+775,Filtro não confunde conta com venda aberta,passou,24
+776,Filtro não confunde conta com venda aberta,passou,24
+777,Filtro não confunde conta com venda aberta,passou,24
+778,Filtro não confunde conta com venda aberta,passou,24
+779,Filtro não confunde conta com venda aberta,passou,24
+780,Filtro não confunde conta com venda aberta,passou,24
+781,Cópia de lançamento não leva pagamento nem identificador,passou,16
+782,Cópia de lançamento não leva pagamento nem identificador,passou,16
+783,Cópia de lançamento não leva pagamento nem identificador,passou,16
+784,Cópia de lançamento não leva pagamento nem identificador,passou,16
+785,Cópia de lançamento não leva pagamento nem identificador,passou,16
+786,Cópia de lançamento não leva pagamento nem identificador,passou,16
+787,Cópia de lançamento não leva pagamento nem identificador,passou,16
+788,Cópia de lançamento não leva pagamento nem identificador,passou,16
+789,Cópia de lançamento não leva pagamento nem identificador,passou,16
+790,Cópia de lançamento não leva pagamento nem identificador,passou,16
+791,Total diário reconhece lançamento parcial e avisa sem somar automaticamente,passou,16
+792,Total diário reconhece lançamento parcial e avisa sem somar automaticamente,passou,16
+793,Total diário reconhece lançamento parcial e avisa sem somar automaticamente,passou,16
+794,Total diário reconhece lançamento parcial e avisa sem somar automaticamente,passou,16
+795,Total diário reconhece lançamento parcial e avisa sem somar automaticamente,passou,16
+796,Total diário reconhece lançamento parcial e avisa sem somar automaticamente,passou,16
+797,Total diário reconhece lançamento parcial e avisa sem somar automaticamente,passou,16
+798,Total diário reconhece lançamento parcial e avisa sem somar automaticamente,passou,16
+799,Total diário reconhece lançamento parcial e avisa sem somar automaticamente,passou,16
+800,Total diário reconhece lançamento parcial e avisa sem somar automaticamente,passou,16
+801,Registrar encomenda a prazo mantém total distinto do sinal,passou,20
+802,Registrar encomenda a prazo mantém total distinto do sinal,passou,20
+803,Registrar encomenda a prazo mantém total distinto do sinal,passou,20
+804,Registrar encomenda a prazo mantém total distinto do sinal,passou,20
+805,Registrar encomenda a prazo mantém total distinto do sinal,passou,20
+806,Registrar encomenda a prazo mantém total distinto do sinal,passou,20
+807,Registrar encomenda a prazo mantém total distinto do sinal,passou,20
+808,Registrar encomenda a prazo mantém total distinto do sinal,passou,20
+809,Registrar encomenda a prazo mantém total distinto do sinal,passou,20
+810,Registrar encomenda a prazo mantém total distinto do sinal,passou,20
+811,Sinal acima do total é rejeitado,passou,16
+812,Sinal acima do total é rejeitado,passou,16
+813,Sinal acima do total é rejeitado,passou,16
+814,Sinal acima do total é rejeitado,passou,16
+815,Sinal acima do total é rejeitado,passou,16
+816,Sinal acima do total é rejeitado,passou,16
+817,Sinal acima do total é rejeitado,passou,16
+818,Sinal acima do total é rejeitado,passou,16
+819,Sinal acima do total é rejeitado,passou,16
+820,Sinal acima do total é rejeitado,passou,16
+821,Encomenda cancelada não vira venda,passou,16
+822,Encomenda cancelada não vira venda,passou,16
+823,Encomenda cancelada não vira venda,passou,16
+824,Encomenda cancelada não vira venda,passou,16
+825,Encomenda cancelada não vira venda,passou,16
+826,Encomenda cancelada não vira venda,passou,16
+827,Encomenda cancelada não vira venda,passou,16
+828,Encomenda cancelada não vira venda,passou,16
+829,Encomenda cancelada não vira venda,passou,16
+830,Encomenda cancelada não vira venda,passou,16
+831,Encomenda já vendida não vira segunda venda,passou,16
+832,Encomenda já vendida não vira segunda venda,passou,16
+833,Encomenda já vendida não vira segunda venda,passou,16
+834,Encomenda já vendida não vira segunda venda,passou,16
+835,Encomenda já vendida não vira segunda venda,passou,16
+836,Encomenda já vendida não vira segunda venda,passou,16
+837,Encomenda já vendida não vira segunda venda,passou,16
+838,Encomenda já vendida não vira segunda venda,passou,16
+839,Encomenda já vendida não vira segunda venda,passou,16
+840,Encomenda já vendida não vira segunda venda,passou,16
+841,Encomendas sem horário ficam depois das agendadas,passou,16
+842,Encomendas sem horário ficam depois das agendadas,passou,16
+843,Encomendas sem horário ficam depois das agendadas,passou,16
+844,Encomendas sem horário ficam depois das agendadas,passou,16
+845,Encomendas sem horário ficam depois das agendadas,passou,16
+846,Encomendas sem horário ficam depois das agendadas,passou,16
+847,Encomendas sem horário ficam depois das agendadas,passou,16
+848,Encomendas sem horário ficam depois das agendadas,passou,16
+849,Encomendas sem horário ficam depois das agendadas,passou,16
+850,Encomendas sem horário ficam depois das agendadas,passou,16
+851,Encomendas canceladas ficam fora da agenda,passou,16
+852,Encomendas canceladas ficam fora da agenda,passou,16
+853,Encomendas canceladas ficam fora da agenda,passou,16
+854,Encomendas canceladas ficam fora da agenda,passou,16
+855,Encomendas canceladas ficam fora da agenda,passou,16
+856,Encomendas canceladas ficam fora da agenda,passou,16
+857,Encomendas canceladas ficam fora da agenda,passou,16
+858,Encomendas canceladas ficam fora da agenda,passou,16
+859,Encomendas canceladas ficam fora da agenda,passou,16
+860,Encomendas canceladas ficam fora da agenda,passou,16
+861,Comparação não toma dia sem lançamento como vendas zero,passou,16
+862,Comparação não toma dia sem lançamento como vendas zero,passou,16
+863,Comparação não toma dia sem lançamento como vendas zero,passou,16
+864,Comparação não toma dia sem lançamento como vendas zero,passou,16
+865,Comparação não toma dia sem lançamento como vendas zero,passou,16
+866,Comparação não toma dia sem lançamento como vendas zero,passou,16
+867,Comparação não toma dia sem lançamento como vendas zero,passou,16
+868,Comparação não toma dia sem lançamento como vendas zero,passou,16
+869,Comparação não toma dia sem lançamento como vendas zero,passou,16
+870,Comparação não toma dia sem lançamento como vendas zero,passou,16
+871,Dia confirmado sem vendas aceita comparação com base positiva,passou,16
+872,Dia confirmado sem vendas aceita comparação com base positiva,passou,16
+873,Dia confirmado sem vendas aceita comparação com base positiva,passou,16
+874,Dia confirmado sem vendas aceita comparação com base positiva,passou,16
+875,Dia confirmado sem vendas aceita comparação com base positiva,passou,16
+876,Dia confirmado sem vendas aceita comparação com base positiva,passou,16
+877,Dia confirmado sem vendas aceita comparação com base positiva,passou,16
+878,Dia confirmado sem vendas aceita comparação com base positiva,passou,16
+879,Dia confirmado sem vendas aceita comparação com base positiva,passou,16
+880,Dia confirmado sem vendas aceita comparação com base positiva,passou,16
+881,Duas janelas mensais têm a mesma duração,passou,16
+882,Duas janelas mensais têm a mesma duração,passou,16
+883,Duas janelas mensais têm a mesma duração,passou,16
+884,Duas janelas mensais têm a mesma duração,passou,16
+885,Duas janelas mensais têm a mesma duração,passou,16
+886,Duas janelas mensais têm a mesma duração,passou,16
+887,Duas janelas mensais têm a mesma duração,passou,16
+888,Duas janelas mensais têm a mesma duração,passou,16
+889,Duas janelas mensais têm a mesma duração,passou,16
+890,Duas janelas mensais têm a mesma duração,passou,16
+891,Venda grande não contamina comparação de outro período,passou,16
+892,Venda grande não contamina comparação de outro período,passou,16
+893,Venda grande não contamina comparação de outro período,passou,16
+894,Venda grande não contamina comparação de outro período,passou,16
+895,Venda grande não contamina comparação de outro período,passou,16
+896,Venda grande não contamina comparação de outro período,passou,16
+897,Venda grande não contamina comparação de outro período,passou,16
+898,Venda grande não contamina comparação de outro período,passou,16
+899,Venda grande não contamina comparação de outro período,passou,16
+900,Venda grande não contamina comparação de outro período,passou,16
+901,Restaurar lançamento normal conserva estado válido,passou,3
+902,Restaurar lançamento normal conserva estado válido,passou,3
+903,Restaurar lançamento normal conserva estado válido,passou,3
+904,Restaurar lançamento normal conserva estado válido,passou,3
+905,Restaurar lançamento normal conserva estado válido,passou,2
+906,Restaurar lançamento normal conserva estado válido,passou,2
+907,Restaurar lançamento normal conserva estado válido,passou,2
+908,Restaurar lançamento normal conserva estado válido,passou,2
+909,Restaurar lançamento normal conserva estado válido,passou,2
+910,Restaurar lançamento normal conserva estado válido,passou,2
+911,"Unicode, quebra de linha e metas salvas nas cópias",passou,3
+912,"Unicode, quebra de linha e metas salvas nas cópias",passou,3
+913,"Unicode, quebra de linha e metas salvas nas cópias",passou,3
+914,"Unicode, quebra de linha e metas salvas nas cópias",passou,3
+915,"Unicode, quebra de linha e metas salvas nas cópias",passou,2
+916,"Unicode, quebra de linha e metas salvas nas cópias",passou,2
+917,"Unicode, quebra de linha e metas salvas nas cópias",passou,2
+918,"Unicode, quebra de linha e metas salvas nas cópias",passou,2
+919,"Unicode, quebra de linha e metas salvas nas cópias",passou,2
+920,"Unicode, quebra de linha e metas salvas nas cópias",passou,2
+921,JSON interrompido não passa pela leitura,passou,3
+922,JSON interrompido não passa pela leitura,passou,3
+923,JSON interrompido não passa pela leitura,passou,3
+924,JSON interrompido não passa pela leitura,passou,3
+925,JSON interrompido não passa pela leitura,passou,2
+926,JSON interrompido não passa pela leitura,passou,2
+927,JSON interrompido não passa pela leitura,passou,2
+928,JSON interrompido não passa pela leitura,passou,2
+929,JSON interrompido não passa pela leitura,passou,2
+930,JSON interrompido não passa pela leitura,passou,2
+931,Backup aceita versão antiga sem meta manual,passou,12
+932,Backup aceita versão antiga sem meta manual,passou,12
+933,Backup aceita versão antiga sem meta manual,passou,12
+934,Backup aceita versão antiga sem meta manual,passou,12
+935,Backup aceita versão antiga sem meta manual,passou,12
+936,Backup aceita versão antiga sem meta manual,passou,12
+937,Backup aceita versão antiga sem meta manual,passou,12
+938,Backup aceita versão antiga sem meta manual,passou,12
+939,Backup aceita versão antiga sem meta manual,passou,12
+940,Backup aceita versão antiga sem meta manual,passou,12
+941,Duplicidade de identificador é recusada,passou,12
+942,Duplicidade de identificador é recusada,passou,12
+943,Duplicidade de identificador é recusada,passou,12
+944,Duplicidade de identificador é recusada,passou,12
+945,Duplicidade de identificador é recusada,passou,12
+946,Duplicidade de identificador é recusada,passou,12
+947,Duplicidade de identificador é recusada,passou,12
+948,Duplicidade de identificador é recusada,passou,12
+949,Duplicidade de identificador é recusada,passou,12
+950,Duplicidade de identificador é recusada,passou,12
+951,Pagamentos acima da venda são inválidos,passou,12
+952,Pagamentos acima da venda são inválidos,passou,12
+953,Pagamentos acima da venda são inválidos,passou,12
+954,Pagamentos acima da venda são inválidos,passou,12
+955,Pagamentos acima da venda são inválidos,passou,12
+956,Pagamentos acima da venda são inválidos,passou,12
+957,Pagamentos acima da venda são inválidos,passou,12
+958,Pagamentos acima da venda são inválidos,passou,12
+959,Pagamentos acima da venda são inválidos,passou,12
+960,Pagamentos acima da venda são inválidos,passou,12
+961,Pagamento em data futura não deveria virar fato em backup,passou,2
+962,Pagamento em data futura não deveria virar fato em backup,passou,2
+963,Pagamento em data futura não deveria virar fato em backup,passou,2
+964,Pagamento em data futura não deveria virar fato em backup,passou,2
+965,Pagamento em data futura não deveria virar fato em backup,passou,2
+966,Pagamento em data futura não deveria virar fato em backup,passou,2
+967,Pagamento em data futura não deveria virar fato em backup,passou,1
+968,Pagamento em data futura não deveria virar fato em backup,passou,1
+969,Pagamento em data futura não deveria virar fato em backup,passou,1
+970,Pagamento em data futura não deveria virar fato em backup,passou,1
+971,Compra duplicada no mesmo documento não passa na restauração,passou,12
+972,Compra duplicada no mesmo documento não passa na restauração,passou,12
+973,Compra duplicada no mesmo documento não passa na restauração,passou,12
+974,Compra duplicada no mesmo documento não passa na restauração,passou,12
+975,Compra duplicada no mesmo documento não passa na restauração,passou,12
+976,Compra duplicada no mesmo documento não passa na restauração,passou,12
+977,Compra duplicada no mesmo documento não passa na restauração,passou,12
+978,Compra duplicada no mesmo documento não passa na restauração,passou,12
+979,Compra duplicada no mesmo documento não passa na restauração,passou,12
+980,Compra duplicada no mesmo documento não passa na restauração,passou,12
+981,Cópia com senha não abre com senha divergente,passou,1
+982,Cópia com senha não abre com senha divergente,passou,1
+983,Cópia com senha não abre com senha divergente,passou,1
+984,Cópia com senha não abre com senha divergente,passou,1
+985,Cópia com senha não abre com senha divergente,passou,1
+986,Cópia com senha não abre com senha divergente,passou,1
+987,Cópia com senha não abre com senha divergente,passou,1
+988,Cópia com senha não abre com senha divergente,passou,1
+989,Cópia com senha não abre com senha divergente,passou,1
+990,Cópia com senha não abre com senha divergente,passou,1
+991,Cópia com senha abre com senha correta e conserva centavos,passou,1
+992,Cópia com senha abre com senha correta e conserva centavos,passou,1
+993,Cópia com senha abre com senha correta e conserva centavos,passou,1
+994,Cópia com senha abre com senha correta e conserva centavos,passou,1
+995,Cópia com senha abre com senha correta e conserva centavos,passou,1
+996,Cópia com senha abre com senha correta e conserva centavos,passou,1
+997,Cópia com senha abre com senha correta e conserva centavos,passou,1
+998,Cópia com senha abre com senha correta e conserva centavos,passou,1
+999,Cópia com senha abre com senha correta e conserva centavos,passou,1
+1000,Cópia com senha abre com senha correta e conserva centavos,passou,1

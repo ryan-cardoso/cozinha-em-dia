@@ -21,6 +21,8 @@ export function parseDecimal(input) {
    // Só retire pontos de um agrupamento de milhares completo.
    if(!/^(?:\d+|\d{1,3}(?:\.\d{3})+),\d{1,2}$/.test(s))return NaN;
    s=s.replace(/\./g,'').replace(',','.');
+  }else if(/^\d{1,3}(?:\.\d{3})+$/.test(s)){
+   s=s.replace(/\./g,'');
   }
   if(!/^\d+(?:\.\d{1,2})?$/.test(s))return NaN;
   const [whole,fraction='']=s.split('.');
@@ -180,13 +182,14 @@ export function recipeCost(product,ingredients,entries,asOf=todayISO(),adjustmen
 }
 // Leia o token monetário inteiro antes de validar. Uma parte ilegível do total
 // não pode ser tratada como preço, nem substituída pelo preço unitário anterior.
-function lastReceiptAmount(text){
+function lastReceiptAmount(text,{item=false}={}){
  const tokens=[...text.matchAll(/(?<![\p{L}\p{N}.,+−-])(?:R\$\s*)?([+−-]?\s*\d[\d.,]*[.,]\d+)(?![\p{L}\p{N}]|[.,]\d)/giu)];
  const last=tokens.at(-1);
  if(!last||!/[.,]\d{2}$/.test(last[1]))return null;
  const before=text.slice(0,last.index),after=text.slice(last.index+last[0].length);
  if(/\(\s*(?:R\$\s*)?$/i.test(before)&&/^\s*\)/.test(after))return null;
  if(/^\s*[+−-](?:\s|$)/.test(after))return null;
+ if(item&&(/(?:^|\s)(?:x|×|\*|v(?:alor|\.)?\s*un(?:it(?:[áa]rio)?)?\.?|pre[cç]o\s+por\s+(?:kg|g|l|ml|un))\s*[:=]?\s*(?:R\$\s*)?$/iu.test(before)||/^\s*\/\s*(?:kg|g|ml|l|un)\b/iu.test(after)))return null;
  const amount=parseDecimal(last[1]);
  return amount>0?amount:null;
 }
@@ -209,11 +212,11 @@ export function productSalesSummary(entries,start,end){
 export function receiptItems(text){
  const lines=String(text||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),out=[];
  for(const line of lines){
-  if(/\b(?:total|subtotal|sub-total|descontos?|troco|tribut(?:os?)?|impost(?:os?)?|data|c[nm]pj|cpf|pagamentos?|dinheiro|cr[eé]dito|d[eé]bito)\b/i.test(line))continue;
+  if(/\b(?:subtotal|sub-total|descontos?|troco|tribut(?:os?)?|impost(?:os?)?|data|c[nm]pj|cpf|pagamentos?|dinheiro|cr[eé]dito|d[eé]bito)\b/i.test(line))continue;
   const match=line.match(/^(.+?)\s+(\d+(?:[.,]\d{1,3})?)\s*(KG|G|ML|L|UN(?:ID(?:ADE)?)?\.?)(?:\s|$)(.*)$/i);if(!match)continue;
   const name=match[1].trim().replace(/^\d+\s+/,'');const quantity=parseQuantity(match[2]);const unit=match[3].toLowerCase().startsWith('un')?'un':match[3].toLowerCase();
-  if(!name||!quantity||Number.isNaN(quantity)||!unitInfo[unit])continue;
-  const amount=lastReceiptAmount(match[4]);if(amount===null)continue;
+  if(!name||/\btotal\b/i.test(name)||!quantity||Number.isNaN(quantity)||!unitInfo[unit])continue;
+  const amount=lastReceiptAmount(match[4],{item:true});if(amount===null)continue;
   out.push({name:name.slice(0,100),quantity,unit,amount});if(out.length>=50)break;
  }
  return out;

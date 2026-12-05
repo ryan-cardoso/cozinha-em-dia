@@ -1,4 +1,4 @@
-import {inventoryAt} from './inventory.mjs?v=20261204-validacao';
+import {inventoryAt} from './inventory.mjs?v=20261205-correcoes';
 
 /** O limite só é comparado com saldo quando há uma contagem inicial. */
 export function stockLevel(ingredient,stock){

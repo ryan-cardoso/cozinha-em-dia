@@ -3,6 +3,7 @@ import { writeFile } from 'node:fs/promises';
 const base = new URL(process.env.CED_DIST || '../dist/', import.meta.url);
 const load = name => import(new URL(name,base));
 const [C,F,D,S,P,I,K,R,A,V,M,Y,B,O,G,PD,DU,CMP,ST,X]=await Promise.all(['calculations.mjs','finance.mjs','daily-tools.mjs','sales-units.mjs','packages.mjs','inventory.mjs','costing.mjs','receipt-matching.mjs','calendar.mjs','day-review.mjs','movements.mjs','db.js','backup-file.mjs','orders.mjs','planning.mjs','payment-date.mjs','sale-duplicates.mjs','comparison.mjs','stock-alerts.mjs','pricing.mjs'].map(load));
+const {inspectBackupPayload}=await load('restore.mjs');
 const d='2026-12-05',before='2026-12-04',after='2026-12-06',ff='2026-12-01';
 const rows=[];let ix=0, family=0,seed=972173;
 const random=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n};
@@ -151,7 +152,7 @@ await q('JSON interrompido não passa pela leitura',24,async i=>{const file=awai
 await q('Backup aceita versão antiga sem meta manual',120,i=>{const p=synth([sale(100+i)]);delete p.data.settings.dailySalesGoal;ok(Y.validateState(p.data));});
 await q('Duplicidade de identificador é recusada',120,i=>eq(Y.validateState(synth([sale(100+i),sale(200+i)]).data),false));
 await q('Pagamentos acima da venda são inválidos',120,i=>{const e=sale(100+i);e.payments=[{id:'x',date:d,amount:101+i,fee:0}];eq(Y.validateState(synth([e]).data),false);});
-await q('Pagamento em data futura não deveria virar fato em backup',16,i=>{const e=pay(sale(200+i,'2026-01-01'),200+i,'2099-01-01');eq(Y.validateState(synth([e]).data),false);},'candidata');
+await q('Pagamento em data futura não deveria virar fato em backup',16,i=>{const e=pay(sale(200+i,'2026-01-01'),200+i,'2099-01-01');assert.throws(()=>inspectBackupPayload(synth([e]),{reference:d}),/data futura/);},'corrigida');
 await q('Compra duplicada no mesmo documento não passa na restauração',120,i=>{const p=synth([buy(500+i,1000)]);p.data.ingredients=[ing];p.data.entries[0].lines=[{name:'Tomate',ingredientId:'t',quantityBase:1000,unitKind:'weight',amount:500+i}];eq(Y.validateState(p.data),false);},'candidata');
 await q('Cópia com senha não abre com senha divergente',10,async i=>{const {blob}=await B.makeBackupFile(synth([sale(300+i)]),'frase fictícia '+i);eq(await B.openBackupFile(blob),{locked:true});await assert.rejects(()=>B.openBackupFile(blob,'outra senha'));});
 await q('Cópia com senha abre com senha correta e conserva centavos',10,async i=>{const p=synth([sale(305+i)]),password='frase fictícia '+i,{blob}=await B.makeBackupFile(p,password);eq((await B.openBackupFile(blob,password)).payload,p);});

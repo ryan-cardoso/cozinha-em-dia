@@ -1,4 +1,4 @@
-import {parseDate,periodBounds,todayISO} from './calculations.mjs?v=20261204-validacao';
+import {parseDate,periodBounds,todayISO} from './calculations.mjs?v=20261205-correcoes';
 import {saleRevenue} from './finance.mjs?v=20261204-validacao';
 export function unitsForRevenue(revenue, averagePrice){
  if(!Number.isSafeInteger(revenue)||revenue<0||!Number.isSafeInteger(averagePrice)||averagePrice<=0)return null;

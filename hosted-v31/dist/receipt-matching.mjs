@@ -16,5 +16,5 @@ export function suggestIngredient(item,ingredients,aliases=[]){
 }
 export function learnReceiptMappings(aliases,lines){
  const groups=new Map();for(const line of lines||[]){const name=normalizeReceiptName(line.name);if(!name||!line.ingredientId)continue;if(!groups.has(name))groups.set(name,new Set());groups.get(name).add(line.ingredientId);}
- const next=[...(aliases||[])];for(const [name,ids] of groups){if(ids.size!==1)continue;const ingredientId=[...ids][0],index=next.findIndex(a=>a.name===name);if(index>=0)next[index]={name,ingredientId};else if(next.length<10000)next.push({name,ingredientId});}return next;
+ const next=[...(aliases||[])];for(const [name,ids] of groups){const index=next.findIndex(a=>a.name===name);if(ids.size!==1){if(index>=0)next.splice(index,1);continue;}const ingredientId=[...ids][0];if(index>=0)next[index]={name,ingredientId};else if(next.length<10000)next.push({name,ingredientId});}return next;
 }

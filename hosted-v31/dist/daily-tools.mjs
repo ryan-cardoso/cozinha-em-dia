@@ -1,19 +1,31 @@
-import {goalFromEntries, addMonthsClamped, parseDate, roundRecipeCents} from './calculations.mjs?v=20261204-validacao';
-import {remaining,saleRevenue} from './finance.mjs?v=20261204-validacao';
+import {goal,goalFromEntries,addMonthsClamped,parseDate,periodBounds,roundRecipeCents,todayISO} from './calculations.mjs?v=20261205-correcoes';
+import {remaining,saleRevenue,effectiveSaleCost,paymentsOf} from './finance.mjs?v=20261204-validacao';
 
 export function dailyGoalProgress(target,sales) {
  if(!Number.isSafeInteger(target)||target<=0||!Number.isSafeInteger(sales)||sales<0)return null;
  return {target,sales,left:Math.max(0,target-sales),extra:Math.max(0,sales-target),percent:sales>=target?100:Math.floor(sales/target*100)};
 }
 
-export function verifiedGoal(settings,entries,ref){
+export function verifiedGoal(settings,entries,ref=todayISO()){
  const info=goalFromEntries(settings,entries,ref);
- // Purchases can be stock for another month; never promote that ratio to a target.
- if(info.source!=='manual'){
-  const days=new Set(entries.filter(x=>x.type==='sale'&&x.date>=info.detail?.start&&x.date<=info.detail?.end&&saleRevenue(x)>0).map(x=>x.date));
-  if(info.source!=='detalhado'||info.detail?.unknownFees||days.size<3)return {...info,goals:null};
+ if(info.source==='manual')return {...info,detailFiltered:0};
+ // Não trate estoque comprado como custo vendido nem presuma taxa zero.
+ const {start}=periodBounds('month',ref), dates=new Set();
+ let revenue=0,costs=0,fees=0,detailFiltered=0;
+ for(const entry of entries){
+  if(entry.type!=='sale'||entry.date<start||entry.date>ref)continue;
+  const amount=saleRevenue(entry),cost=effectiveSaleCost(entry),payments=paymentsOf(entry);
+  if(amount<=0||!Number.isSafeInteger(cost)||cost<0||remaining(entry)>0||!payments.length||
+     payments.some(p=>p.date>ref||!Number.isSafeInteger(p.fee)||p.fee<0)){
+   detailFiltered++;continue;
+  }
+  revenue+=amount;costs+=cost;fees+=payments.reduce((total,p)=>total+p.fee,0);dates.add(entry.date);
  }
- return info;
+ const rate=revenue>0?Math.round((costs+fees)/revenue*10000):null;
+ if(dates.size<3||!Number.isSafeInteger(rate)||rate<0||rate>=10000)return {...info,goals:null,detailFiltered};
+ const detail={start,end:ref,revenue,costs,fees,rate,unknownFees:false,usable:true};
+ const days=info.scheduledDays===null?settings.days:info.scheduledDays;
+ return {...info,source:'detalhado',detail,detailFiltered,rate,goals:goal({...settings,days,fixedMonthly:info.fixed,variableRate:rate})};
 }
 
 const norm=value=>String(value??'').trim().normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase('pt-BR').replace(/\s+/g,' ');
@@ -26,7 +38,7 @@ export function fixedBillSuggestions(entries,today){
   const date=entry.dueDate||entry.date,name=norm(entry.description);
   if(!parseDate(date)||!name)continue;
   const key=date.slice(0,7),index=Number(key.slice(0,4))*12+Number(key.slice(5,7))-1;
-  if(key===month)currentNames.add(name);
+  if(key===month||entry.date?.slice(0,7)===month)currentNames.add(name);
   if(!entry.fixedEligible||date>today||index>=current||current-index>6)continue;
   const history=groups.get(name)||new Map(),previous=history.get(key);
   if(!previous||date>previous.date||(date===previous.date&&(entry.created||'')>(previous.entry.created||'')))history.set(key,{date,index,entry});
@@ -37,7 +49,11 @@ export function fixedBillSuggestions(entries,today){
   if(currentNames.has(name))continue;
   const last=[...history.values()].sort((a,b)=>b.index-a.index);
   if(last.length<2||last[0].index!==current-1||last[1].index!==current-2)continue;
-  const {date,entry}=last[0],dueDate=addMonthsClamped(date,1);
+  const {date,entry}=last[0];
+  const endOfMonth=value=>periodBounds('month',value).end===value;
+  // Se já venceu sempre no fim do mês, fevereiro não desloca os próximos.
+  const endAligned=endOfMonth(date)&&endOfMonth(last[1].date)&&[date,last[1].date].some(value=>value.endsWith('-31'));
+  const next=addMonthsClamped(date,1),dueDate=endAligned?periodBounds('month',next).end:next;
   if(dueDate)out.push({id:entry.id,description:entry.description,amount:entry.amount,dueDate});
  }
  return out.sort((a,b)=>a.dueDate.localeCompare(b.dueDate)||a.description.localeCompare(b.description,'pt-BR'));
