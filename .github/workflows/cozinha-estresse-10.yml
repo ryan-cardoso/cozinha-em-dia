@@ -1,0 +1,26 @@
+name: Dez rodadas de estresse do Cozinha
+on:
+  push:
+    branches: [qa/cozinha-estresse-10]
+permissions:
+  contents: read
+jobs:
+  estresse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        timezone: [America/Bahia, UTC]
+    env:
+      TZ: ${{ matrix.timezone }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Executar as dez rodadas com dados fictícios
+        working-directory: hosted-v31
+        run: node --test tests/dez-rodadas.test.mjs
