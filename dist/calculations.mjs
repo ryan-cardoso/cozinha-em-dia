@@ -1,5 +1,5 @@
-import {weightedIngredientPrice} from './costing.mjs?v=20261123f';
-import {financialPeriod,paymentsOf,remaining,saleRevenue,effectiveSaleCost} from './finance.mjs?v=20261123f';
+import {weightedIngredientPrice} from './costing.mjs?v=20261221a';
+import {financialPeriod,paymentsOf,remaining,saleRevenue,effectiveSaleCost} from './finance.mjs?v=20261221a';
 export function todayISO(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
 }

@@ -1,4 +1,4 @@
-import {parseDate, todayISO} from './calculations.mjs?v=20261123f';
+import {parseDate, todayISO} from './calculations.mjs?v=20261221a';
 
 /** Pagamentos são fatos já ocorridos; o vencimento registra uma previsão. */
 export function recordedPaymentDateError(date, entryDate, reference = todayISO()) {

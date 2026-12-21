@@ -1,5 +1,5 @@
-import {parseDate,periodBounds,todayISO} from './calculations.mjs?v=20261123f';
-import {saleRevenue} from './finance.mjs?v=20261123f';
+import {parseDate,periodBounds,todayISO} from './calculations.mjs?v=20261221a';
+import {saleRevenue} from './finance.mjs?v=20261221a';
 export function unitsForRevenue(revenue, averagePrice){
  if(!Number.isSafeInteger(revenue)||revenue<0||!Number.isSafeInteger(averagePrice)||averagePrice<=0)return null;
  return Math.ceil(revenue/averagePrice);

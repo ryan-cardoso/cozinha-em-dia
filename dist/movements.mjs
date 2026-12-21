@@ -1,4 +1,4 @@
-import {paymentStatus} from './finance.mjs?v=20261123f';
+import {paymentStatus} from './finance.mjs?v=20261221a';
 const normal=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 export function filterMovements(entries,{query='',type='',status='',from='',to='',category=''}={}){
  const search=normal(query.trim());return entries.filter(entry=>{

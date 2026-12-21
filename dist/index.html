@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="theme-color" content="#194d3f">
   <meta name="description" content="Calcule quanto vender por dia, acompanhe o caixa e descubra o custo das receitas do seu negócio de comida.">
   <title>Cozinha em Dia — Seu negócio, mais claro</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=20261123f">
+  <link rel="stylesheet" href="./style.css?v=20261221a">
 </head>
 <body>
   <a class="skip-link" href="#main" data-action="skip-content">Pular para o conteúdo</a>
@@ -20,7 +21,7 @@
         <span><strong>Cozinha em Dia</strong><small>seu negócio mais claro</small></span>
       </a>
       <nav id="desktop-nav" class="nav-list" aria-label="Seções" hidden></nav>
-      <div class="sidebar-bottom"><p>BETA · 0.13</p></div>
+      <div class="sidebar-bottom"><p>v1.0 · Controle financeiro local</p></div>
     </aside>
     <div class="main-shell">
       <header class="topbar">
@@ -35,6 +36,6 @@
   <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <noscript>Para usar o aplicativo, ative o JavaScript no navegador.</noscript>
-  <script type="module" src="./app.js?v=20261123f"></script>
+  <script type="module" src="./app.js?v=20261221a"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-import {parseDate} from './calculations.mjs?v=20261123f';
-import {paymentsOf,refundsOf,reductionsOf} from './finance.mjs?v=20261123f';
+import {parseDate} from './calculations.mjs?v=20261221a';
+import {paymentsOf,refundsOf,reductionsOf} from './finance.mjs?v=20261221a';
 
 // Um resumo curto detecta mudanças após a conferência; não é mecanismo de segurança.
 export function daySignature(entries,date){

@@ -1,7 +1,7 @@
-import {parseDate,todayISO} from './calculations.mjs?v=20261123f';
-import {applyPayments} from './finance.mjs?v=20261123f';
-import {bundleSnapshots} from './inventory.mjs?v=20261123f';
-import {validSaleQuantity} from './sales-units.mjs?v=20261123f';
+import {parseDate,todayISO} from './calculations.mjs?v=20261221a';
+import {applyPayments} from './finance.mjs?v=20261221a';
+import {bundleSnapshots} from './inventory.mjs?v=20261221a';
+import {validSaleQuantity} from './sales-units.mjs?v=20261221a';
 
 export function orderSale(order,details,{products=[],ingredients=[],entries=[],adjustments=[]}={}){
  const {id,date,amount,deposit=0,depositDate=date,paymentId}=details;

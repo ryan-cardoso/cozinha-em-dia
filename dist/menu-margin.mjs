@@ -1,5 +1,5 @@
-import {recipeCost} from './calculations.mjs?v=20261123f';
-import {simulatePrice} from './pricing.mjs?v=20261123f';
+import {recipeCost} from './calculations.mjs?v=20261221a';
+import {simulatePrice} from './pricing.mjs?v=20261221a';
 
 export const menuChannels=[['direct','Balcão'],['message','WhatsApp'],['delivery','Delivery']];
 export const defaultMenuRates={direct:0,message:0,delivery:0,target:3000};

@@ -1,4 +1,4 @@
-import {validateState} from './db.js?v=20261123f';
+import {validateState} from './db.js?v=20261221a';
 
 export function serverDraft(remote,local){
   if(!validateState(remote.state))throw new Error('A cópia compartilhada não pôde ser lida.');

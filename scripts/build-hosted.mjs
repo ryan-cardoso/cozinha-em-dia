@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 
-const root=fileURLToPath(new URL('..',import.meta.url)).replace(/\/$/,'');
+const root=fileURLToPath(new URL('..',import.meta.url)).replace(/[\\/]$/,'');
 const web=path.join(root,'dist');
 const encodings={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8',
   '.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json',

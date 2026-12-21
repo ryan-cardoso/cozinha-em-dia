@@ -1,4 +1,4 @@
-import {runningInAndroid} from './app-platform.mjs?v=20261123f';
+import {runningInAndroid} from './app-platform.mjs?v=20261221a';
 
 export const cloud={available:false,signedIn:false,teams:false,payments:null};
 

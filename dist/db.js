@@ -1,10 +1,10 @@
-import {menuChannels,validateMenuWatch} from './menu-margin.mjs?v=20261123f';
-import {validPackageInfo} from './packages.mjs?v=20261123f';
-import {validSaleQuantity} from './sales-units.mjs?v=20261123f';
-import {validateDayReviews} from './day-review.mjs?v=20261123f';
-import {expenseCategoryKeys} from './categories.mjs?v=20261123f';
-import { parseDate } from './calculations.mjs?v=20261123f';
-import {validAdjustment,isCancelled,reductionsOf} from './finance.mjs?v=20261123f';
+import {menuChannels,validateMenuWatch} from './menu-margin.mjs?v=20261221a';
+import {validPackageInfo} from './packages.mjs?v=20261221a';
+import {validSaleQuantity} from './sales-units.mjs?v=20261221a';
+import {validateDayReviews} from './day-review.mjs?v=20261221a';
+import {expenseCategoryKeys} from './categories.mjs?v=20261221a';
+import { parseDate } from './calculations.mjs?v=20261221a';
+import {validAdjustment,isCancelled,reductionsOf} from './finance.mjs?v=20261221a';
 const DB_NAME='cozinha-em-dia-local', STORE='app', KEY='state', VERSION=1;
 export const blankState=()=>({schema:1,revision:0,settings:{name:'',mode:'simple',days:null,fixedMonthly:null,variableRate:null,ownerGoal:null,profitGoal:null,capacityUnits:null,capacityPrice:null},entries:[],products:[],orders:[],ingredients:[],inventoryAdjustments:[],ingredientAliases:[],dayReviews:{},createdAt:new Date().toISOString()});
 let db;
@@ -15,6 +15,8 @@ export async function openDB(){
 }
 export function readState(){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readonly');const q=tx.objectStore(STORE).get(KEY);q.onsuccess=()=>{const v=q.result||blankState();if(v.revision===undefined)v.revision=0;if(!v.orders)v.orders=[];if(!v.ingredients)v.ingredients=[];if(!v.inventoryAdjustments)v.inventoryAdjustments=[];if(!v.ingredientAliases)v.ingredientAliases=[];if(!v.dayReviews)v.dayReviews={};resolve(v)};q.onerror=()=>reject(q.error);});}
 export function writeState(state,expectedRevision){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite'),store=tx.objectStore(STORE),req=store.get(KEY);let conflict=false;req.onsuccess=()=>{const storedRevision=req.result?.revision??0;if(storedRevision!==expectedRevision){conflict=true;tx.abort();return;}store.put(state,KEY);};tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(conflict?new Error('Os dados foram alterados em outra aba. Recarregue e confira antes de salvar.'):tx.error||new Error('Não foi possível salvar.'));});}
+// Remove a cópia local sem fechar o banco; usada quando os dados gravados não puderam ser lidos.
+export async function resetLocalData(){if(!db)await openDB();await new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(KEY);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Não foi possível limpar os dados deste aparelho.'));});}
 const integer=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
 const optionalInt=(n,min,max)=>n===null||integer(n,min,max);
 const short=(v,max=150)=>typeof v==='string'&&v.length<=max;

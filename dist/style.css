@@ -19,7 +19,7 @@
 
 .calendar-dots i.order{background:#8d69a6}.order-card h2{font-size:15px;margin:0}.order-card .section-title p{margin:5px 0 0}.order-card .inline-actions{margin-top:12px}.order-more{margin-top:14px}.order-more summary{cursor:pointer;color:#315e43;font-size:12px;font-weight:700}.order-more .inline-actions{margin-top:7px}
 
-.welcome-copy .welcome-example{margin-top:14px}.welcome-restore{margin-top:16px;text-align:center}.welcome-restore .text-button{min-height:36px}.dialog-inner details ul{padding-inline-start:20px}
+.welcome-copy .welcome-example{margin-top:14px}.welcome-demo{margin-top:18px;padding-top:16px;border-top:1px solid #eef1ec;text-align:center}.welcome-demo .inline-note{margin:9px 0 0;text-align:left}.welcome-restore{margin-top:16px;text-align:center}.welcome-restore .text-button{min-height:36px}.dialog-inner details ul{padding-inline-start:20px}
 
 /* Short daily controls and a readable finance summary on narrow screens. */
 :root{--muted:#53675d}

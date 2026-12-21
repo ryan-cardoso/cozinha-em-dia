@@ -6,12 +6,13 @@ import {openBackupFile} from '../dist/backup-file.mjs';
 import {bundleSnapshots} from '../dist/inventory.mjs';
 
 const text=readFileSync(new URL('../dist/sw.js',import.meta.url),'utf8');
-const prepare=({response,offline=false,cache=new Response('Aplicativo')}={})=>{
+const CACHE_NAME=text.match(/const CACHE = '([^']+)'/)[1];
+const prepare=({response,offline=false,cache=new Response('Aplicativo'),ocrCache}={})=>{
  const handlers={}, reads=[], requests=[], scope='https://exemplo.test/ced/';
  vm.runInNewContext(text,{URL,Response,
   self:{location:{origin:'https://exemplo.test',href:scope+'sw.js'},registration:{scope},addEventListener:(id,handler)=>handlers[id]=handler},
   fetch:async request=>{requests.push(request);if(offline)throw new TypeError('offline');return response||new Response('Rede');},
-  caches:{match:async (request,options)=>{reads.push({request,name:options?.cacheName});return cache||undefined;}}
+  caches:{match:async (request,options)=>{reads.push({request,name:options?.cacheName});return options?.cacheName===CACHE_NAME?cache||undefined:ocrCache||undefined;}}
  });
  const get=(path,mode='navigate')=>{let promise;handlers.fetch({request:{url:new URL(path,scope).href,method:'GET',mode},respondWith:p=>{promise=p;}});return promise;};
  return {get,reads,requests,scope};
@@ -67,4 +68,64 @@ test('meio centavo matemático segue para cima sem subir valores materialmente a
   const q=BigInt(Math.round(qty*1000)), divisor=BigInt(base)*1000n;
   assert.equal(run(amount,base,qty),Number((BigInt(amount)*q*2n+divisor)/(divisor*2n)), {amount,base,qty});
  }
+});
+test('recursos de OCR preparados são servidos do cache próprio quando offline',async()=>{
+ assert.match(text,/cozinha-em-dia-ocr-v2/);
+ const {get,reads,requests}=prepare({offline:true,cache:null,ocrCache:new Response('TRAINEDDATA')});
+ assert.equal(await(await get('ocr/por.traineddata','cors')).text(),'TRAINEDDATA');
+ assert.deepEqual(requests,[]);
+ assert.ok(reads.some(read=>typeof read.name==='string'&&read.name.startsWith('cozinha-em-dia-ocr')));
+});
+test('requisitos fora da pasta OCR não consultam o cache de leitura',async()=>{
+ const {get,reads}=prepare({ocrCache:new Response('ocr-errado')});
+ assert.equal(await(await get('app.js','cors')).text(),'Aplicativo');
+ assert.ok(reads.every(read=>read.name===CACHE_NAME));
+});
+test('tela de erro da inicialização oferece recuperação sem dead-end',()=>{
+ const app=readFileSync(new URL('../dist/app.js',import.meta.url),'utf8');
+ const card=app.match(/Não foi possível abrir os dados[\s\S]{0,1600}/)?.[0]||'';
+ assert.match(card,/data-action="retry-init"/);
+ assert.match(card,/data-action="choose-restore"/);
+ assert.match(card,/data-action="reset-local-data"/);
+ assert.match(card,/id="restore-file"/);
+ assert.match(app,/data-action="confirm-reset-local"/);
+ assert.match(app,/resetLocalData\(\)/);
+});
+test('início e ajustes oferecem o negócio exemplo em um clique',()=>{
+ const app=readFileSync(new URL('../dist/app.js',import.meta.url),'utf8');
+ assert.match(app,/data-action="load-demo"/);
+ assert.match(app,/data-action="confirm-load-demo"/);
+ assert.match(app,/Carregar negócio exemplo/);
+ assert.match(app,/buildDemoState\(\)/);
+});
+test('index.html declara CSP compatível com módulos, OCR, worker e downloads',()=>{
+ const html=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
+ const csp=html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/)?.[1];
+ assert.ok(csp,'meta CSP ausente');
+ const directives={};
+ for(const part of csp.split(';')){const [key,...values]=part.trim().split(/\s+/);if(key)directives[key]=values;}
+ assert.deepEqual(directives['default-src'],["'self'"]);
+ assert.deepEqual(directives['connect-src'],["'self'"]);
+ assert.ok(directives['script-src'].includes("'self'"));
+ assert.ok(directives['script-src'].includes("'wasm-unsafe-eval'"));
+ assert.ok(!directives['script-src'].some(value=>["'unsafe-eval'","'unsafe-inline'"].includes(value)));
+ assert.ok(directives['worker-src'].includes("'self'"));
+ assert.ok(directives['worker-src'].includes('blob:'));
+ assert.ok(directives['img-src'].includes('blob:'));
+ assert.deepEqual(directives['object-src'],["'none'"]);
+ assert.ok(!/\son(click|error|load)=/i.test(html),'handlers inline violariam a CSP');
+});
+test('a folha de estilo não passa a referir recursos externos',()=>{
+ const css=readFileSync(new URL('../dist/style.css',import.meta.url),'utf8');
+ assert.ok(!/@import|url\(/.test(css),'style.css referencia recurso externo; revise a CSP');
+});
+test('script de versão não fixa o prefixo do cache do service worker',()=>{
+ const script=readFileSync(new URL('../scripts/version-assets.mjs',import.meta.url),'utf8');
+ assert.match(script,/cozinha-em-dia-\$1-\$\{version\}/);
+ assert.ok(!script.includes('cozinha-em-dia-v13-'));
+});
+test('interface identifica a versão final sem rótulo beta',()=>{
+ const html=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
+ assert.ok(!/BETA/i.test(html));
+ assert.match(html,/v1\.0/);
 });

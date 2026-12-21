@@ -17,6 +17,6 @@ html=html.replace(/(\.\/(?:app\.js|style\.css))(?:\?v=[a-zA-Z0-9-]+)?/g,`$1?v=${
 await writeFile(htmlPath,html);
 const swPath=path.join(root,'sw.js');
 let sw=await readFile(swPath,'utf8');
-sw=sw.replace(/cozinha-em-dia-v\d+-[a-zA-Z0-9-]+/,`cozinha-em-dia-v13-${version}`);
+sw=sw.replace(/cozinha-em-dia-(v\d+)-[a-zA-Z0-9-]+/,`cozinha-em-dia-$1-${version}`);
 sw=sw.replace(/('\.\/(?:style\.css|app\.js|db\.js|[a-z0-9-]+\.mjs))(?:\?v=[a-zA-Z0-9-]+)?(')/gi,`$1?v=${version}$2`);
 await writeFile(swPath,sw);

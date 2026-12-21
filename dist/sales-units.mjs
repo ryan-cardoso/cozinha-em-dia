@@ -1,4 +1,4 @@
-import {parseQuantity} from './calculations.mjs?v=20261123f';
+import {parseQuantity} from './calculations.mjs?v=20261221a';
 
 // O peso é informado em kg, com até três casas decimais (um grama).
 export function validSaleQuantity(quantity, measure='unit'){
