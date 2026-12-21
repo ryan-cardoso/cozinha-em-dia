@@ -1,4 +1,4 @@
-import {todayISO,shiftPeriod} from './calculations.mjs?v=20261221a';
+import {todayISO,shiftPeriod} from './calculations.mjs?v=20261221b';
 
 // Um negócio fictício completo para a demonstração em um clique.
 // Determinístico: a mesma data de referência produz exatamente o mesmo estado,

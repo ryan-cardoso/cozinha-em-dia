@@ -32,6 +32,9 @@ export function paymentStatus(entry) {
 }
 export function applyPayments(entry, payments) {
   if (isCancelled(entry)) throw new Error('Esta venda já foi cancelada.');
+  for (const p of payments) {
+    if (!p || !validAmount(p.amount)) throw new Error('Informe um valor de pagamento válido (número inteiro maior que zero).');
+  }
   const sum = sumAmounts(payments);
   if (sum > entry.amount) throw new Error('O valor supera o total do lançamento.');
   if (hasAdjustment(entry)) {

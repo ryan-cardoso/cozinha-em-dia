@@ -1,6 +1,6 @@
-import {parseDate, periodBounds, shiftPeriod, todayISO} from './calculations.mjs?v=20261221a';
-import {dayReviewStatus} from './day-review.mjs?v=20261221a';
-import {saleRevenue} from './finance.mjs?v=20261221a';
+import {parseDate, periodBounds, shiftPeriod, todayISO} from './calculations.mjs?v=20261221b';
+import {dayReviewStatus} from './day-review.mjs?v=20261221b';
+import {saleRevenue} from './finance.mjs?v=20261221b';
 
 const dayNumber = iso => {
   const [year, month, day] = iso.split('-').map(Number);

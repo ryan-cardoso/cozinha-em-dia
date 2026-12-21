@@ -1,35 +1,35 @@
-import {runningInAndroid,promptInstall,saveLocalFile} from './app-platform.mjs?v=20261221a';
-import {PRO_PASS,proOffer} from './offers.mjs?v=20261221a';
-import {proConfig} from './offers-config.mjs?v=20261221a';
-import {makePeriodReport,csvReport} from './period-report.mjs?v=20261221a';
-import {reportWorkbook} from './spreadsheet.mjs?v=20261221a';
-import {currentPro,pendingPaymentId,captureCheckoutReturn,startProCheckout,recoverPro} from './pro-access.mjs?v=20261221a';
-import {cloud,cloudRequest,refreshCloud,signInHref} from './cloud.mjs?v=20261221a';
-import {defaultMenuRates,menuChannels,analyzeMenu,captureMenuReference} from './menu-margin.mjs?v=20261221a';
-import {serverDraft,editedDraft,syncedDraft} from './team-local.mjs?v=20261221a';
-import {orderSale,ordersOnDate} from './orders.mjs?v=20261221a';
-import {parseSaleQuantity,saleAmount} from './sales-units.mjs?v=20261221a';
-import {stockLevel,lowStockAlerts} from './stock-alerts.mjs?v=20261221a';
-import {packageQuantity,editableQuantity} from './packages.mjs?v=20261221a';
-import {dayReviewStatus,makeDayReview} from './day-review.mjs?v=20261221a';
-import {expenseCategories,expenseCategoryKeys,suggestExpenseCategory,expenseBreakdown} from './categories.mjs?v=20261221a';
-import {dailySaleOverlap} from './sale-duplicates.mjs?v=20261221a';
-import {historyImpact} from './history-impact.mjs?v=20261221a';
-import {simulatePrice} from './pricing.mjs?v=20261221a';
-import {recordedPaymentDateError} from './payment-date.mjs?v=20261221a';
-import {compareSales} from './comparison.mjs?v=20261221a';
-import {filterMovements,duplicateDraft} from './movements.mjs?v=20261221a';
-import {suggestIngredient,learnReceiptMappings} from './receipt-matching.mjs?v=20261221a';
-import {inspectBackupPayload,restoreValidatedBackup} from './restore.mjs?v=20261221a';
-import {recognizeReceipt,prepareReceiptReader} from './receipt-ocr.mjs?v=20261221a';
-import {remainingGoal,unitsForRevenue,chooseGoal} from './planning.mjs?v=20261221a';
-import {recipeConsumption,inventoryAt,bundleSnapshots} from './inventory.mjs?v=20261221a';
-import {paymentsOf,totalPaid,remaining,paymentStatus,applyPayments,detailedResult,cashBalanceAt,cashForecast,isCancelled,saleRevenue,refundsOf,totalRefunded,cancelSale,addRefund,hasAdjustment,reductionsOf,availableRefund,correctRefund} from './finance.mjs?v=20261221a';
-import {makeBackupFile,openBackupFile} from './backup-file.mjs?v=20261221a';
-import {todayISO,parseDate,money,parseDecimal,dateText,periodBounds,shiftPeriod,periodLabel,summarize,goal,goalFromEntries,purchaseEstimate,parseQuantity,unitInfo,latestIngredientPrice,ingredientPriceTrends,recipeCost,receiptHints,receiptItems,productSalesSummary,capacity,addMonthsClamped,purchaseBasedResult} from './calculations.mjs?v=20261221a';
-import {calendarGrid,calendarEvents} from './calendar.mjs?v=20261221a';
-import {blankState,openDB,readState,writeState,validateState,makeId,localTeams,teamDraft,resetLocalData} from './db.js?v=20261221a';
-import {buildDemoState} from './demo-seed.mjs?v=20261221a';
+import {runningInAndroid,promptInstall,saveLocalFile} from './app-platform.mjs?v=20261221b';
+import {PRO_PASS,proOffer} from './offers.mjs?v=20261221b';
+import {proConfig} from './offers-config.mjs?v=20261221b';
+import {makePeriodReport,csvReport} from './period-report.mjs?v=20261221b';
+import {reportWorkbook} from './spreadsheet.mjs?v=20261221b';
+import {currentPro,pendingPaymentId,captureCheckoutReturn,startProCheckout,recoverPro} from './pro-access.mjs?v=20261221b';
+import {cloud,cloudRequest,refreshCloud,signInHref} from './cloud.mjs?v=20261221b';
+import {defaultMenuRates,menuChannels,analyzeMenu,captureMenuReference} from './menu-margin.mjs?v=20261221b';
+import {serverDraft,editedDraft,syncedDraft} from './team-local.mjs?v=20261221b';
+import {orderSale,ordersOnDate} from './orders.mjs?v=20261221b';
+import {parseSaleQuantity,saleAmount} from './sales-units.mjs?v=20261221b';
+import {stockLevel,lowStockAlerts} from './stock-alerts.mjs?v=20261221b';
+import {packageQuantity,editableQuantity} from './packages.mjs?v=20261221b';
+import {dayReviewStatus,makeDayReview} from './day-review.mjs?v=20261221b';
+import {expenseCategories,expenseCategoryKeys,suggestExpenseCategory,expenseBreakdown} from './categories.mjs?v=20261221b';
+import {dailySaleOverlap} from './sale-duplicates.mjs?v=20261221b';
+import {historyImpact} from './history-impact.mjs?v=20261221b';
+import {simulatePrice} from './pricing.mjs?v=20261221b';
+import {recordedPaymentDateError} from './payment-date.mjs?v=20261221b';
+import {compareSales} from './comparison.mjs?v=20261221b';
+import {filterMovements,duplicateDraft} from './movements.mjs?v=20261221b';
+import {suggestIngredient,learnReceiptMappings} from './receipt-matching.mjs?v=20261221b';
+import {inspectBackupPayload,restoreValidatedBackup} from './restore.mjs?v=20261221b';
+import {recognizeReceipt,prepareReceiptReader} from './receipt-ocr.mjs?v=20261221b';
+import {remainingGoal,unitsForRevenue,chooseGoal} from './planning.mjs?v=20261221b';
+import {recipeConsumption,inventoryAt,bundleSnapshots} from './inventory.mjs?v=20261221b';
+import {paymentsOf,totalPaid,remaining,paymentStatus,applyPayments,detailedResult,cashBalanceAt,cashForecast,isCancelled,saleRevenue,refundsOf,totalRefunded,cancelSale,addRefund,hasAdjustment,reductionsOf,availableRefund,correctRefund} from './finance.mjs?v=20261221b';
+import {makeBackupFile,openBackupFile} from './backup-file.mjs?v=20261221b';
+import {todayISO,parseDate,money,parseDecimal,dateText,periodBounds,shiftPeriod,periodLabel,summarize,goal,goalFromEntries,purchaseEstimate,parseQuantity,unitInfo,latestIngredientPrice,ingredientPriceTrends,recipeCost,receiptHints,receiptItems,productSalesSummary,capacity,addMonthsClamped,purchaseBasedResult} from './calculations.mjs?v=20261221b';
+import {calendarGrid,calendarEvents} from './calendar.mjs?v=20261221b';
+import {blankState,openDB,readState,writeState,validateState,makeId,localTeams,teamDraft,resetLocalData} from './db.js?v=20261221b';
+import {buildDemoState} from './demo-seed.mjs?v=20261221b';
 
 const $=s=>document.querySelector(s);
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -331,7 +331,7 @@ function plansView(){
           <button class="button secondary" data-action="pro-example">Ver um exemplo</button>
           ${!active&&canBuy&&cloud.signedIn?`<button class="button primary" data-action="pro-checkout" data-amount="${offer.amount}">Comprar 30 dias</button>`:''}
         </div>
-        ${!active&&(canBuy||payment?.canRecover)&&!cloud.signedIn?`<p><a class="button secondary" target="_top" href="${e(signInHref('#planos'))}">Entrar para comprar ou recuperar</a></p>`:''}
+        ${!active&&cloud.available&&(canBuy||payment?.canRecover)&&!cloud.signedIn?`<p><a class="button secondary" target="_top" href="${e(signInHref('#planos'))}">Entrar para comprar ou recuperar</a></p>`:''}
         ${canBuy&&payment?.test?'<p class="inline-note">Ambiente de teste do Mercado Pago.</p>':''}
         ${!active&&canRecover?'<button class="button secondary" data-action="pro-recover">Recuperar compra</button>':''}
         ${!active&&canRecover?`<form class="pro-confirm" data-form="pro-confirm">
@@ -1087,7 +1087,7 @@ async function scanReceipt(file,form){
  }catch(err){if(form.isConnected)status.textContent=`Não foi possível concluir a leitura. Confira a conexão na primeira preparação e registre manualmente. ${err.message||''}`;}
  finally{if(form.isConnected)button.disabled=false;}
 }
-function csvCell(value){let s=String(value??'');if(/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+function csvCell(value){let s=String(value??'');if(/^[\s]*[=+@]/.test(s))s="'"+s;else if(/^[\s]*-[\s]*[A-Za-z(]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
 async function downloadCSV(headers,records,name){
  const data='\ufeff'+[headers,...records].map(row=>row.map(csvCell).join(';')).join('\r\n');
  try{if(await saveLocalFile(new Blob([data],{type:'text/csv;charset=utf-8'}),name))notify('Arquivo do período preparado.');}
@@ -1231,7 +1231,7 @@ function loadDemoDialog(){
  if(activeTeam){notify('Abra seu negócio local para carregar o exemplo.');return;}
  if(!state.settings.name)return applyDemoState();
  pendingDemo=true;
- openDialog('Carregar negócio exemplo',`Isso substitui os dados atuais de <strong>${e(state.settings.name)}</strong> pelo negócio fictício “Lanches da Ana”.`,`<div class="explain warning"><strong>Os dados atuais deste aparelho serão substituídos.</strong><br>Se quiser conservá-los, cancele e salve um backup antes de continuar.</div><div class="dialog-actions"><button class="button secondary" type="button" data-action="close-dialog">Cancelar</button><button class="button primary" type="button" data-action="confirm-load-demo">Substituir e carregar</button></div>`);
+ openDialog('Carregar negócio exemplo',`Isso substitui os dados atuais de <strong>${state.settings.name}</strong> pelo negócio fictício “Lanches da Ana”.`,`<div class="explain warning"><strong>Os dados atuais deste aparelho serão substituídos.</strong><br>Se quiser conservá-los, cancele e salve um backup antes de continuar.</div><div class="dialog-actions"><button class="button secondary" type="button" data-action="close-dialog">Cancelar</button><button class="button primary" type="button" data-action="confirm-load-demo">Substituir e carregar</button></div>`);
 }
 async function confirmLoadDemo(){if(!pendingDemo)return;pendingDemo=false;await applyDemoState();}
 document.addEventListener('submit',ev=>{const form=ev.target.closest('form[data-form]');if(!form)return;ev.preventDefault();submitForm(form,ev.submitter);});

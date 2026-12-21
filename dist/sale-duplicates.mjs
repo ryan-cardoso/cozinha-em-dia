@@ -1,4 +1,4 @@
-import {isCancelled,saleRevenue} from './finance.mjs?v=20261221a';
+import {isCancelled,saleRevenue} from './finance.mjs?v=20261221b';
 /** Aviso conservador: o sistema não presume se um total inclui as outras vendas. */
 const looksLikeDailyTotal=description=>{
  const text=String(description??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();

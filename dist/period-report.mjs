@@ -1,5 +1,5 @@
-import {financialPeriod,detailedResult,paymentsOf,refundsOf,totalPaid,totalRefunded,remaining,saleRevenue,paymentStatus} from './finance.mjs?v=20261221a';
-import {dateText,money} from './calculations.mjs?v=20261221a';
+import {financialPeriod,detailedResult,paymentsOf,refundsOf,totalPaid,totalRefunded,remaining,saleRevenue,paymentStatus} from './finance.mjs?v=20261221b';
+import {dateText,money} from './calculations.mjs?v=20261221b';
 
 const typeName={sale:'Venda',purchase:'Compra',expense:'Conta',withdrawal:'Retirada'};
 const label={summary:'Resumo',entries:'Lançamentos',cash:'Entradas e saídas'};

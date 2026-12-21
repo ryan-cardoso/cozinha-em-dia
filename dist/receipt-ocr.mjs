@@ -1,4 +1,4 @@
-import {runningInAndroid} from './app-platform.mjs?v=20261221a';
+import {runningInAndroid} from './app-platform.mjs?v=20261221b';
 const CACHE = 'cozinha-em-dia-ocr-v2';
 const ASSETS = ['tesseract.esm.min.js','worker.min.js','tesseract-core-lstm.wasm.js','tesseract-core-simd-lstm.wasm.js','tesseract-core-relaxedsimd-lstm.wasm.js','por.traineddata'];
 const base = new URL('./ocr/', import.meta.url);

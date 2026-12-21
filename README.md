@@ -61,7 +61,13 @@ Abatimentos mudam o faturamento da data original. Taxas e perdas físicas devem 
 
 Os arquivos da interface ficam em `dist/`. Usar HTTPS ou localhost. O service worker armazena os recursos principais; o OCR possui cache separado. Ao preparar uma nova versão, rode `node scripts/version-assets.mjs NOVA-VERSAO` para atualizar o cache e as versões dos módulos (o prefixo do cache é preservado; a versão atual é `20261221a`). Bibliotecas e modelo de OCR têm licenças em `dist/ocr/`.
 
-Executar `node --test tests/*.test.mjs` (ou `npm test`) para os 1.178 testes automatizados. A restauração substitui os registros atuais após confirmação. A revisão otimista evita sobrescrever silenciosamente alterações feitas por outra aba. `npm run build` prepara o Worker do modo hospedado em `dist/server/index.js`; `node scripts/screenshot-demo.mjs` regenera os screenshots em `docs/screenshots/` usando Edge/Chrome headless.
+### Segurança da prévia local (`npm run dev`)
+
+Por padrão o servidor de prévia (`scripts/preview.mjs`) escuta apenas em `127.0.0.1` (localhost), não expondo o aplicativo na rede local (LAN). Para expor intencionalmente em todas as interfaces, use `node scripts/preview.mjs --public` (ou `--host`).
+
+A troca automática de pessoa via `?previewPerson=` está **desativada por padrão**. Ative apenas em desenvolvimento local com `node scripts/preview.mjs --allow-personas`. Quando ativada, o cookie `ced_preview` usa `SameSite=Strict` mas não `Secure` (não há TLS no preview local).
+
+Executar `node --test tests/*.test.mjs` (ou `npm test`) para os testes automatizados. A restauração substitui os registros atuais após confirmação. A revisão otimista evita sobrescrever silenciosamente alterações feitas por outra aba. `npm run build` prepara o Worker do modo hospedado em `dist/server/index.js`; `node scripts/screenshot-demo.mjs` regenera os screenshots em `docs/screenshots/` usando Edge/Chrome headless.
 
 ## Publicar no GitHub Pages
 
@@ -92,6 +98,10 @@ No Pro, guarde as margens de referência no cardápio e informe uma taxa para ca
 O Pro custa R$ 10 por 30 dias durante os primeiros seis meses de vendas, com renovação manual. Configure a data real de abertura das vendas em `CED_PRO_LAUNCH` (AAAA-MM-DD). O preço após a promoção usa `CED_PRO_REGULAR_CENTS` em centavos. Se estiver em branco, novas compras ficam pausadas quando a oferta termina. Valores apresentados no checkout são verificados no servidor.
 
 O site hospedado executa `billing/worker.mjs` com D1 e autenticação do ChatGPT. O build `npm run build` prepara o Worker em `dist/server/index.js`. A migração versionada em `drizzle` cria as tabelas. `npm run dev` serve uma prévia que usa SQLite em memória. A prévia usa contas de teste locais.
+
+### Identidade no modo hospedado (`billing/http.mjs`)
+
+A função `siteIdentity` confia nos headers `oai-authenticated-user-id` e `oai-authenticated-user-email` enviados pelo host/reverse-proxy. O deployment de produção **deve** garantir que um reverse proxy confiável sanitize esses headers (remova ou valide) antes de chegar ao Worker. Ative somente com reverse proxy confiável na borda; não exponha diretamente sem essa sanitização.
 
 As variáveis de configuração estão em `billing/.env.example`. O token do vendedor, o segredo da notificação e a chave de assinatura ficam em variáveis secretas. Para cadastrar o recebimento, crie uma integração Checkout Pro no Mercado Pago em nome do vendedor e use `CED_PAYMENT_MODE=test` no primeiro ensaio. Configure as notificações de pagamento para `/api/pro/webhook`. À confirmação, o servidor consulta o pagamento, verifica a referência, o valor, a moeda e o recebedor e vincula o período pago à conta. A pessoa recupera o Pro em qualquer navegador após entrar com a mesma conta. Em caso de estorno, a confirmação online reflete a revogação e uma concessão já baixada pode continuar disponível offline até vencer ou até nova verificação.
 

@@ -1,4 +1,4 @@
-import {runningInAndroid} from './app-platform.mjs?v=20261221a';
+import {runningInAndroid} from './app-platform.mjs?v=20261221b';
 
 export const cloud={available:false,signedIn:false,teams:false,payments:null};
 
@@ -18,10 +18,14 @@ export async function cloudRequest(path,body){
 
 export async function refreshCloud(){
   try {Object.assign(cloud,await cloudRequest('./api/ced/status'),{available:true});}
-  catch {cloud.available=false;cloud.signedIn=false;}
+  catch {cloud.available=false;cloud.signedIn=false;cloud.teams=false;cloud.payments=null;}
   return cloud;
 }
 
 export function signInHref(returnHash){
-  return '/signin-with-chatgpt?return_to='+encodeURIComponent(location.pathname+returnHash);
+  // Caminho relativo ao prefixo para não quebrar em subcaminhos do GitHub Pages
+  // (ex.: https://usuario.github.io/cozinha-em-dia/). Só expõe quando o ambiente
+  // hospedado está disponível; em modo estático offline não há link de sign-in.
+  if (!cloud.available) return null;
+  return './signin-with-chatgpt?return_to='+encodeURIComponent(location.pathname+returnHash);
 }

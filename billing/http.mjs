@@ -35,6 +35,12 @@ export async function sha256(value){
 }
 
 // This is called only from the Sites Worker, after the host has resolved sign-in.
+// AVISO DE SEGURANÇA: esta função confia nos headers oai-authenticated-user-id e
+// oai-authenticated-user-email enviados pelo host/reverse-proxy. O deployment de
+// produção DEVE garantir que um reverse proxy confiável sanitize (remova ou valide)
+// esses headers antes de chegar ao Worker, caso contrário qualquer cliente pode
+// usurpar a identidade de outro usuário. Ative somente mediante configuração explícita
+// de reverse proxy confiável (não exponha diretamente sem essa sanitização na borda).
 export function siteIdentity(request){
   const id=request.headers.get('oai-authenticated-user-id')?.trim();
   const email=request.headers.get('oai-authenticated-user-email')?.trim().toLowerCase();

@@ -26,11 +26,14 @@ const hosted=makeHosted({
 });
 const supplied=process.argv.indexOf('--port');
 const port=Number(supplied>=0?process.argv[supplied+1]:process.env.PORT)||4173;
+const publicFlag=process.argv.includes('--public')||process.argv.includes('--host');
+const allowPersonas=process.argv.includes('--allow-personas');
+const bindHost=publicFlag?'0.0.0.0':'127.0.0.1';
 const server=createServer(async (incoming,outgoing)=>{
   try{
     const url=new URL(incoming.url,'http://'+incoming.headers.host);
-    const who=url.searchParams.get('previewPerson');
-    if(people.has(who)){
+    const who=allowPersonas?url.searchParams.get('previewPerson'):null;
+    if(who&&people.has(who)){
       url.searchParams.delete('previewPerson');
       outgoing.writeHead(302,{Location:url.pathname+url.search,'Set-Cookie':`ced_preview=${who}; Path=/; HttpOnly; SameSite=Strict`});
       outgoing.end();return;
@@ -45,4 +48,4 @@ const server=createServer(async (incoming,outgoing)=>{
     outgoing.writeHead(500);outgoing.end('Preview indisponível.');
   }
 });
-server.listen(port,'0.0.0.0',()=>console.log(`Prévia em http://127.0.0.1:${port}/`));
+server.listen(port,bindHost,()=>console.log(`Prévia em http://${bindHost}:${port}/${publicFlag?' (exposta na rede via 0.0.0.0) ':' '}`));

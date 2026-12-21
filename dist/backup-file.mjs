@@ -1,4 +1,4 @@
-import {assertBackupSize,serializeBackup,encryptBackup,decryptBackup,keyFor} from './backup.mjs?v=20261221a';
+import {assertBackupSize,serializeBackup,encryptBackup,decryptBackup,keyFor} from './backup.mjs?v=20261221b';
 
 const encoder = new TextEncoder();
 const magic = encoder.encode('CEDGZIP1');

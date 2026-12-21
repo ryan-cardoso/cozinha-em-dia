@@ -1,6 +1,6 @@
-import {PRO_PASS,checkoutUrl,isInstallation,isPaymentId,verifyPass} from './offers.mjs?v=20261221a';
-import {runningInAndroid} from './app-platform.mjs?v=20261221a';
-import {cloud,cloudRequest} from './cloud.mjs?v=20261221a';
+import {PRO_PASS,checkoutUrl,isInstallation,isPaymentId,verifyPass} from './offers.mjs?v=20261221b';
+import {runningInAndroid} from './app-platform.mjs?v=20261221b';
+import {cloud,cloudRequest} from './cloud.mjs?v=20261221b';
 
 const storageName='cozinha-em-dia-pro';
 function read() {

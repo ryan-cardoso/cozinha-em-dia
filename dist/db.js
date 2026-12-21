@@ -1,10 +1,10 @@
-import {menuChannels,validateMenuWatch} from './menu-margin.mjs?v=20261221a';
-import {validPackageInfo} from './packages.mjs?v=20261221a';
-import {validSaleQuantity} from './sales-units.mjs?v=20261221a';
-import {validateDayReviews} from './day-review.mjs?v=20261221a';
-import {expenseCategoryKeys} from './categories.mjs?v=20261221a';
-import { parseDate } from './calculations.mjs?v=20261221a';
-import {validAdjustment,isCancelled,reductionsOf} from './finance.mjs?v=20261221a';
+import {menuChannels,validateMenuWatch} from './menu-margin.mjs?v=20261221b';
+import {validPackageInfo} from './packages.mjs?v=20261221b';
+import {validSaleQuantity} from './sales-units.mjs?v=20261221b';
+import {validateDayReviews} from './day-review.mjs?v=20261221b';
+import {expenseCategoryKeys} from './categories.mjs?v=20261221b';
+import { parseDate } from './calculations.mjs?v=20261221b';
+import {validAdjustment,isCancelled,reductionsOf} from './finance.mjs?v=20261221b';
 const DB_NAME='cozinha-em-dia-local', STORE='app', KEY='state', VERSION=1;
 export const blankState=()=>({schema:1,revision:0,settings:{name:'',mode:'simple',days:null,fixedMonthly:null,variableRate:null,ownerGoal:null,profitGoal:null,capacityUnits:null,capacityPrice:null},entries:[],products:[],orders:[],ingredients:[],inventoryAdjustments:[],ingredientAliases:[],dayReviews:{},createdAt:new Date().toISOString()});
 let db;

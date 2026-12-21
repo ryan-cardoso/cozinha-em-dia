@@ -1,4 +1,4 @@
-import {validateState,writeState} from './db.js?v=20261221a';
+import {validateState,writeState} from './db.js?v=20261221b';
 export function inspectBackupPayload(payload){
  if(payload?.format!=='cozinha-em-dia-backup'||payload.version!==1||!validateState(payload.data))throw new Error('Este arquivo não é um backup válido desta versão.');
  return {name:payload.data.settings.name,entries:payload.data.entries.length,products:payload.data.products.length,orders:(payload.data.orders||[]).length,ingredients:(payload.data.ingredients||[]).length,exportedAt:typeof payload.exportedAt==='string'?payload.exportedAt:null};
