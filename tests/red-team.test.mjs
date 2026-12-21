@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 
 // ---- Mock de ambiente de navegador necessário por dist/cloud.mjs (via app-platform.mjs) ----
 globalThis.location = {
@@ -150,4 +151,15 @@ test('RT-16: refreshCloud não quebra modo offline (erro silencioso)',async()=>{
   const result=await refreshCloud();
   assert.equal(result.available,false);
   assert.equal(result.signedIn,false);
+});
+
+test('RT-17: loadDemoDialog não vaza XSS nem renderiza &lt;strong&gt; literal',async()=>{
+  const src=await readFile(new URL('../dist/app.js',import.meta.url),'utf8');
+  // openDialog escapa description via e(), entao tags <strong> ao redor do nome virariam texto literal
+  assert.doesNotMatch(src,/&lt;strong&gt;/);
+  assert.doesNotMatch(src,/<strong>\$\{e\(state\.settings\.name\)\}<\/strong>/);
+  // O nome do negocio deve ser injetado como texto puro (sem tags HTML ao redor)
+  assert.match(src,/loadDemoDialog[\s\S]*?Isso substitui os dados atuais de \$\{state\.settings\.name\} pelo negócio/);
+  // Nenhuma injecao de HTML cru no nome do negocio na mensagem de confirmacao
+  assert.doesNotMatch(src,/loadDemoDialog[\s\S]*?<\/?strong>[\s\S]*?\$\{state\.settings\.name\}/);
 });

@@ -1231,7 +1231,7 @@ function loadDemoDialog(){
  if(activeTeam){notify('Abra seu negócio local para carregar o exemplo.');return;}
  if(!state.settings.name)return applyDemoState();
  pendingDemo=true;
- openDialog('Carregar negócio exemplo',`Isso substitui os dados atuais de <strong>${state.settings.name}</strong> pelo negócio fictício “Lanches da Ana”.`,`<div class="explain warning"><strong>Os dados atuais deste aparelho serão substituídos.</strong><br>Se quiser conservá-los, cancele e salve um backup antes de continuar.</div><div class="dialog-actions"><button class="button secondary" type="button" data-action="close-dialog">Cancelar</button><button class="button primary" type="button" data-action="confirm-load-demo">Substituir e carregar</button></div>`);
+ openDialog('Carregar negócio exemplo',`Isso substitui os dados atuais de ${state.settings.name} pelo negócio fictício “Lanches da Ana”.`,`<div class="explain warning"><strong>Os dados atuais deste aparelho serão substituídos.</strong><br>Se quiser conservá-los, cancele e salve um backup antes de continuar.</div><div class="dialog-actions"><button class="button secondary" type="button" data-action="close-dialog">Cancelar</button><button class="button primary" type="button" data-action="confirm-load-demo">Substituir e carregar</button></div>`);
 }
 async function confirmLoadDemo(){if(!pendingDemo)return;pendingDemo=false;await applyDemoState();}
 document.addEventListener('submit',ev=>{const form=ev.target.closest('form[data-form]');if(!form)return;ev.preventDefault();submitForm(form,ev.submitter);});
