@@ -93,11 +93,15 @@ Em **Mais → Equipe**, crie uma cópia compartilhada dos dados e gere um convit
 
 No Pro, guarde as margens de referência no cardápio e informe uma taxa para cada canal. As compras registradas recalculam o custo. O painel mostra quando a sobra cai ou fica abaixo da meta. O preço sugerido considera a taxa de cada canal.
 
-## Cobrança e publicação
+## Modo hospedado e cobrança (opcional)
 
-O Pro custa R$ 10 por 30 dias durante os primeiros seis meses de vendas, com renovação manual. Configure a data real de abertura das vendas em `CED_PRO_LAUNCH` (AAAA-MM-DD). O preço após a promoção usa `CED_PRO_REGULAR_CENTS` em centavos. Se estiver em branco, novas compras ficam pausadas quando a oferta termina. Valores apresentados no checkout são verificados no servidor.
+A edição principal (web/PWA no GitHub Pages e Android) é **100% gratuita e local/offline**.
 
-O site hospedado executa `billing/worker.mjs` com D1 e autenticação do ChatGPT. O build `npm run build` prepara o Worker em `dist/server/index.js`. A migração versionada em `drizzle` cria as tabelas. `npm run dev` serve uma prévia que usa SQLite em memória. A prévia usa contas de teste locais.
+O diretório `billing/` traz, de forma opcional, a estrutura de um modo hospedado para recursos de equipe online e assinatura **Pro** (desligada na publicação estática):
+- Backend em `billing/worker.mjs` com **Cloudflare D1** e migrações em **Drizzle**.
+- Integração **Mercado Pago Checkout Pro** preparada para validação server-side via webhook (`/api/pro/webhook`, conferindo referência, valor, moeda e recebedor).
+- Preços, janela de oferta e chaves ficam em variáveis de ambiente (`billing/.env.example`), com `CED_PAYMENT_MODE=test` para ensaios.
+- Build do Worker via `npm run build` (`dist/server/index.js`) e prévia local com SQLite em memória via `npm run dev`.
 
 ### Identidade no modo hospedado (`billing/http.mjs`)
 
